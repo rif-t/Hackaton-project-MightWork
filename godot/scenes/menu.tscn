@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cx5grlhnriksr"]
+
+[node name="Menu" type="Node2D" unique_id=267312109]
+
+[node name="Label" type="Label" parent="." unique_id=1708926205]
+offset_left = 1.0
+offset_top = 622.0
+offset_right = 87.0
+offset_bottom = 645.0
+text = "MightWork"
+
+[node name="Label2" type="Label" parent="." unique_id=436835734]
+offset_left = 1091.0
+offset_top = 626.0
+offset_right = 1177.0
+offset_bottom = 649.0
+text = "v1.0.0a"
