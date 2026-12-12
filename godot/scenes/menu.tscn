@@ -2,14 +2,14 @@
 
 [node name="Menu" type="Node2D" unique_id=267312109]
 
-[node name="Label" type="Label" parent="." unique_id=1708926205]
+[node name="MightWork" type="Label" parent="." unique_id=1708926205]
 offset_left = 1.0
 offset_top = 622.0
 offset_right = 87.0
 offset_bottom = 645.0
 text = "MightWork"
 
-[node name="Label2" type="Label" parent="." unique_id=436835734]
+[node name="Version" type="Label" parent="." unique_id=436835734]
 offset_left = 1091.0
 offset_top = 626.0
 offset_right = 1177.0
