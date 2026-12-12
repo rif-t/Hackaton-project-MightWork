@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PatientInjury" format=3 uid="uid://b2owmreja72gj"]
+
+[ext_resource type="Script" uid="uid://b7cfjqjcv2mpx" path="res://scripts/patient_injury.gd" id="1_injury"]
+
+[resource]
+script = ExtResource("1_injury")
+injury_type = &"open_wound"
+body_zone_label = "Рука"
+title = "Відкрита рана"
+description = "Втрача крові в ділянці руки"
+hotspot = Vector2(0.5546875, 0.828125)
+required_item_tags = PackedStringArray("bandage")
+required_item_name = "Перев'язувальний пакет"

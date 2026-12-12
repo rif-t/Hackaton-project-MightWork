@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://b3qxkfqyc1h3h" path="res://scripts/player.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://pafw1qfxys5g" path="res://assets/rostic/rostik.png" id="2"]
 [ext_resource type="PackedScene" uid="uid://cg3ytxhnka3j7" path="res://scenes/inventory_ui.tscn" id="4_inventory_ui"]
+[ext_resource type="PackedScene" path="res://scenes/patient_interaction_ui.tscn" id="5_patient_ui"]
+[ext_resource type="Script" path="res://scripts/mobile_joystick.gd" id="6_mobile_joystick"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
 size = Vector2(38, 12)
@@ -24,7 +26,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0.5, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 2,
-"values": [Vector2(2, 1.88), Vector2(2, 2)]
+"values": [Vector2(2, 1.99), Vector2(2, 2)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -36,7 +38,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0.5, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 2,
-"values": [Vector2(0, 4), Vector2(0, 0)]
+"values": [Vector2(0, 0.5), Vector2(0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -92,6 +94,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_dqkch"]
 resource_name = "Walk"
+length = 0.6
 loop_mode = 1
 capture_included = true
 tracks/0/type = "value"
@@ -101,10 +104,10 @@ tracks/0/path = NodePath("Sprite2D:scale")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.23333335, 0.5, 0.73333335, 1),
+"times": PackedFloat32Array(0.15, 0.3, 0.45, 0.6),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 2,
-"values": [Vector2(2, 1.825), Vector2(2, 2), Vector2(2, 1.825), Vector2(2, 2)]
+"values": [Vector2(2, 1.975), Vector2(2, 2), Vector2(2, 1.975), Vector2(2, 2)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -113,10 +116,10 @@ tracks/1/path = NodePath("Sprite2D:position")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.23333333, 0.5, 0.73333335, 1),
+"times": PackedFloat32Array(0.15, 0.3, 0.45, 0.6),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 2,
-"values": [Vector2(0, 4), Vector2(-14, 0), Vector2(0, 4), Vector2(14, 0)]
+"values": [Vector2(0, 1.5), Vector2(0, 0), Vector2(0, 1.5), Vector2(0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -125,10 +128,10 @@ tracks/2/path = NodePath("Sprite2D:rotation")
 tracks/2/interp = 2
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.23333333, 0.5, 0.73333335, 1),
+"times": PackedFloat32Array(0.15, 0.3, 0.45, 0.6),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 2,
-"values": [0.0, -0.2617993877991494, 0.0, 0.2617993877991494]
+"values": [0.0, -0.04, 0.0, 0.04]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dqkch"]
@@ -161,15 +164,21 @@ shape = SubResource("CircleShape2D_interaction_range")
 
 [node name="InventoryUI" parent="CanvasLayer" unique_id=240723088 instance=ExtResource("4_inventory_ui")]
 
-[node name="Move Controller" type="VirtualJoystick" parent="CanvasLayer" unique_id=1627852930]
-offset_left = 104.0
-offset_top = 455.0
-offset_right = 210.0
-offset_bottom = 561.0
-joystick_mode = 1
-joystick_size = 200.0
-tip_size = 100.0
-deadzone_ratio = 0.15
+[node name="PatientInteractionUI" parent="CanvasLayer" instance=ExtResource("5_patient_ui")]
+
+[node name="MobileJoystick" type="Control" parent="CanvasLayer" unique_id=1627852930]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -228.0
+offset_right = 228.0
+offset_bottom = -20.0
+grow_horizontal = 1
+grow_vertical = 0
+mouse_filter = 1
+script = ExtResource("6_mobile_joystick")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1124740019]
 libraries/ = SubResource("AnimationLibrary_dqkch")

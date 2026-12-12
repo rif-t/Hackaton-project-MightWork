@@ -9,51 +9,54 @@
 [node name="Waypoint" type="Node2D" unique_id=803711859]
 script = ExtResource("1_k2m4k")
 level = ExtResource("2_oxdia")
-description = "You were in the market when something terrible happened....."
+description = "Вибух сколихнув ринок. Знайдіть постраждалого, аптечний пакет і проведіть огляд."
 
 [node name="Itself" type="Sprite2D" parent="." unique_id=631190246]
 position = Vector2(0, 8.999999)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("1_7grie")
 
-[node name="Desc" type="Panel" parent="." unique_id=1388563333]
-offset_left = -111.0
-offset_top = -71.0
-offset_right = 110.58557
-offset_bottom = 72.0
+[node name="Desc" type="PanelContainer" parent="." unique_id=1388563333]
+custom_minimum_size = Vector2(300, 220)
+offset_left = -150.0
+offset_top = -220.0
+offset_right = 150.0
+offset_bottom = 0.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme = ExtResource("2_aqjn1")
 
-[node name="Label" type="Label" parent="Desc" unique_id=126765085]
-custom_maximum_size = Vector2(210, 131)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/outline_size = 10
+[node name="Content" type="VBoxContainer" parent="Desc"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MissionLabel" type="Label" parent="Desc/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.69, 0.56, 1)
+theme_override_font_sizes/font_size = 15
+text = "01 · Ринок"
+
+[node name="Label" type="Label" parent="Desc/Content" unique_id=126765085]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.86, 0.84, 0.77, 1)
 theme_override_font_sizes/font_size = 17
-text = "Placeholder"
-horizontal_alignment = 1
+text = ""
 autowrap_mode = 3
 visible_characters_behavior = 1
 
-[node name="Starter" type="Button" parent="Desc" unique_id=1591013829]
-layout_mode = 0
-offset_left = 53.0
-offset_top = 106.0
-offset_right = 166.0
-offset_bottom = 136.0
+[node name="Starter" type="Button" parent="Desc/Content" unique_id=1591013829]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
 theme = ExtResource("4_iicbf")
-text = "Start"
+text = "Почати"
 
 [node name="Button" type="Button" parent="." unique_id=1886226582]
 modulate = Color(1, 1, 1, 0)
-offset_left = -29.0
-offset_top = -39.0
-offset_right = 29.0
-offset_bottom = 23.0
+offset_left = -48.0
+offset_top = -48.0
+offset_right = 48.0
+offset_bottom = 48.0
 
-[connection signal="pressed" from="Desc/Starter" to="." method="_on_starter_pressed"]
+[connection signal="pressed" from="Desc/Content/Starter" to="." method="_on_starter_pressed"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
