@@ -1,0 +1,16 @@
+[gd_resource type="Theme" format=3 uid="uid://0jo610c1j34g"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7grie"]
+bg_color = Color(0, 0, 0, 0.5058824)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[resource]
+Panel/styles/panel = SubResource("StyleBoxFlat_7grie")

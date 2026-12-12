@@ -11,8 +11,9 @@ config_version=5
 [application]
 
 config/name="Hackaton-project"
-run/main_scene="res://scenes/first_level/level_1_0.tscn"
+run/main_scene="uid://cx5grlhnriksr"
 config/features=PackedStringArray("4.8", "Forward Plus")
+run/max_fps=60
 config/icon="res://icon.svg"
 
 [autoload]
@@ -21,6 +22,7 @@ SessionInventory="*res://scripts/inventory.gd"
 
 [display]
 
+window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
