@@ -1,6 +1,6 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3 uid="uid://deekvlwf4sd4k"]
 
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://d3imk8pgdw8ng" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="2_door"]
 [ext_resource type="PackedScene" path="res://scenes/first_level/level_1_1.tscn" id="3_destination"]
 
@@ -10,58 +10,55 @@ size = Vector2(960, 24)
 [sub_resource type="RectangleShape2D" id="ArenaVerticalWall"]
 size = Vector2(24, 540)
 
-[node name="Level10" type="Node2D"]
+[node name="Level10" type="Node2D" unique_id=1414782976]
 
-[node name="Floor" type="Polygon2D" parent="."]
+[node name="Floor" type="Polygon2D" parent="." unique_id=1025335221]
 color = Color(0.055, 0.075, 0.1, 1)
 polygon = PackedVector2Array(-480, -270, 480, -270, 480, 270, -480, 270)
 
-[node name="Walls" type="Node2D" parent="."]
+[node name="Walls" type="Node2D" parent="." unique_id=770765356]
 
-[node name="Top" type="StaticBody2D" parent="Walls"]
+[node name="Top" type="StaticBody2D" parent="Walls" unique_id=373862577]
 position = Vector2(0, -270)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Top"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Top" unique_id=1934182069]
 shape = SubResource("ArenaHorizontalWall")
 
-[node name="Visual" type="Polygon2D" parent="Walls/Top"]
+[node name="Visual" type="Polygon2D" parent="Walls/Top" unique_id=2093234153]
 color = Color(0.18, 0.25, 0.32, 1)
 polygon = PackedVector2Array(-480, -12, 480, -12, 480, 12, -480, 12)
 
-[node name="Bottom" type="StaticBody2D" parent="Walls"]
+[node name="Bottom" type="StaticBody2D" parent="Walls" unique_id=519005431]
 position = Vector2(0, 270)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Bottom"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Bottom" unique_id=2100314979]
 shape = SubResource("ArenaHorizontalWall")
 
-[node name="Visual" type="Polygon2D" parent="Walls/Bottom"]
+[node name="Visual" type="Polygon2D" parent="Walls/Bottom" unique_id=1518683508]
 color = Color(0.18, 0.25, 0.32, 1)
 polygon = PackedVector2Array(-480, -12, 480, -12, 480, 12, -480, 12)
 
-[node name="Left" type="StaticBody2D" parent="Walls"]
+[node name="Left" type="StaticBody2D" parent="Walls" unique_id=1779408781]
 position = Vector2(-480, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Left"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Left" unique_id=828938994]
 shape = SubResource("ArenaVerticalWall")
 
-[node name="Visual" type="Polygon2D" parent="Walls/Left"]
+[node name="Visual" type="Polygon2D" parent="Walls/Left" unique_id=812202786]
 color = Color(0.18, 0.25, 0.32, 1)
 polygon = PackedVector2Array(-12, -270, 12, -270, 12, 270, -12, 270)
 
-[node name="Right" type="StaticBody2D" parent="Walls"]
+[node name="Right" type="StaticBody2D" parent="Walls" unique_id=362375171]
 position = Vector2(480, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Right"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Right" unique_id=1384572844]
 shape = SubResource("ArenaVerticalWall")
 
-[node name="Visual" type="Polygon2D" parent="Walls/Right"]
+[node name="Visual" type="Polygon2D" parent="Walls/Right" unique_id=700771838]
 color = Color(0.18, 0.25, 0.32, 1)
 polygon = PackedVector2Array(-12, -270, 12, -270, 12, 270, -12, 270)
 
-[node name="Player" parent="." instance=ExtResource("1_player")]
-
-[node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(1, 1)
+[node name="Player" parent="." unique_id=1147577923 instance=ExtResource("1_player")]
 
 [node name="Door" parent="." instance=ExtResource("2_door")]
 position = Vector2(360, 0)
