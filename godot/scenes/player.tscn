@@ -150,6 +150,13 @@ texture = ExtResource("2")
 position = Vector2(-3, 48)
 shape = SubResource("RectangleShape2D_player")
 
+[node name="InteractionArea" type="Area2D" parent="." unique_id=701928718]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_interaction_range")
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1510572692]
 
 [node name="InventoryUI" parent="CanvasLayer" instance=ExtResource("4_inventory_ui")]
