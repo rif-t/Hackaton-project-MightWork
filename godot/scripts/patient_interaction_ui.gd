@@ -2,9 +2,17 @@ class_name PatientInteractionUI
 extends Control
 
 signal treatment_requested(patient: Casualty, injury_index: int, item: ItemData)
+signal game_won
+
+const TREATMENT_TIME_BONUS := 30.0
 
 @onready var tasks_panel: PanelContainer = $TasksPanel
 @onready var tasks_list: VBoxContainer = $TasksPanel/TasksContent/TasksScroll/TasksList
+@onready var rescue_timer: PanelContainer = $RescueTimer
+@onready var rescue_time_label: Label = $RescueTimer/TimerContent/TimerValue
+@onready var ambulance_time_label: Label = $RescueTimer/TimerContent/AmbulanceValue
+@onready var victory_overlay: ColorRect = $VictoryOverlay
+@onready var victory_message: Label = $VictoryOverlay/VictoryCard/VictoryContent/VictoryMessage
 @onready var backdrop: ColorRect = $Backdrop
 @onready var title_label: Label = $Backdrop/Dialog/DialogContent/Header/Title
 @onready var workspace: SplitContainer = $Backdrop/Dialog/DialogContent/Workspace
@@ -33,12 +41,18 @@ var _selected_item: ItemData
 var _selected_injury_index := -1
 var _minigame_started := false
 var _tracked_patients: Array[Casualty] = []
+var _game_finished := false
 
 
 func _ready() -> void:
 	backdrop.hide()
 	tasks_panel.hide()
+	rescue_timer.hide()
+	victory_overlay.hide()
 	analysis_panel.hide()
+	RescueClock.ensure_started()
+	RescueClock.changed.connect(_on_rescue_clock_changed)
+	RescueClock.game_won.connect(_finish_game_successfully)
 	workspace.resized.connect(_update_workspace_layout)
 	_update_workspace_layout()
 	body_view.scan_completed.connect(_on_scan_completed)
@@ -51,6 +65,7 @@ func _ready() -> void:
 	minigame_back_button.pressed.connect(_cancel_minigame_start)
 	resized.connect(_update_minigame_layout)
 	_update_minigame_layout()
+	_on_rescue_clock_changed()
 
 
 func setup(source: Inventory) -> void:
@@ -61,6 +76,7 @@ func setup(source: Inventory) -> void:
 
 func open_examination(patient: Casualty) -> void:
 	_patient = patient
+	RescueClock.register_patient(patient.display_name, patient.injuries.size())
 	_track_patient(patient)
 	title_label.text = "Огляд: " + patient.display_name
 	_selected_item = null
@@ -80,6 +96,7 @@ func open_examination(patient: Casualty) -> void:
 	modal_open = true
 	for index in range(patient.injuries.size()):
 		if patient.is_injury_discovered(index):
+			_reveal_rescue_timer()
 			_show_injury_details(index)
 			break
 
@@ -99,6 +116,7 @@ func show_treatment_result(patient: Casualty, injury_index: int, succeeded: bool
 	if patient != _patient:
 		return
 	if succeeded:
+		RescueClock.record_successful_treatment(injury_index, TREATMENT_TIME_BONUS)
 		_show_injury_details(injury_index)
 	feedback_label.add_theme_color_override("font_color", Color("a4aa8b") if succeeded else Color("bd8776"))
 	feedback_label.text = message
@@ -112,6 +130,7 @@ func _on_scan_completed(injury_index: int) -> void:
 		feedback_label.text = "Тут нічого помітного. Перевірте іншу ділянку."
 		return
 	_patient.discover_injury(injury_index)
+	_reveal_rescue_timer()
 	body_view.configure(_patient.body_texture, _patient.injuries, _patient.get_discovered_flags(), _patient.get_treated_flags())
 	_show_injury_details(injury_index)
 
@@ -297,6 +316,41 @@ func _update_minigame_layout() -> void:
 
 func _on_inventory_changed() -> void:
 	_refresh_supply_choices()
+
+
+func _reveal_rescue_timer() -> void:
+	RescueClock.reveal_timer()
+	rescue_timer.show()
+
+
+func _on_rescue_clock_changed() -> void:
+	rescue_timer.visible = RescueClock.timer_revealed
+	_update_rescue_timer()
+
+
+func _update_rescue_timer() -> void:
+	rescue_time_label.text = _format_time(RescueClock.rescue_time_remaining)
+	ambulance_time_label.text = _format_time(RescueClock.ambulance_time_remaining)
+	rescue_time_label.add_theme_color_override("font_color", Color("bd8776") if RescueClock.rescue_time_remaining <= 30.0 else Color("ddd8c9"))
+	ambulance_time_label.add_theme_color_override("font_color", Color("ddd8c9"))
+
+
+func _format_time(time_left: float) -> String:
+	var total_seconds := ceili(time_left)
+	return "%02d:%02d" % [total_seconds / 60, total_seconds % 60]
+
+
+func _finish_game_successfully() -> void:
+	if _game_finished:
+		return
+	_game_finished = true
+	modal_open = true
+	victory_overlay.show()
+	game_won.emit()
+	var wake_tween := create_tween()
+	wake_tween.tween_property(victory_message, "modulate:a", 1.0, 1.0)
+	await wake_tween.finished
+	get_tree().change_scene_to_file("res://scenes/victory.tscn")
 
 
 func _track_patient(patient: Casualty) -> void:

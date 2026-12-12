@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 SessionInventory="*res://scripts/inventory.gd"
+RescueClock="*res://scripts/rescue_clock.gd"
 WindowControl="*uid://c0cxj7176ynl0"
 
 [display]
