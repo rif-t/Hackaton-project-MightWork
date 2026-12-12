@@ -1,6 +1,8 @@
-[gd_scene format=3 uid="uid://cylodwyq3iafr"]
+[gd_scene format=3 uid="uid://deekvlwf4sd4k"]
 
 [ext_resource type="PackedScene" uid="uid://d3imk8pgdw8ng" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="2_door"]
+[ext_resource type="PackedScene" path="res://scenes/first_level/level_1_1.tscn" id="3_destination"]
 
 [sub_resource type="RectangleShape2D" id="ArenaHorizontalWall"]
 size = Vector2(960, 24)
@@ -57,3 +59,7 @@ color = Color(0.18, 0.25, 0.32, 1)
 polygon = PackedVector2Array(-12, -270, 12, -270, 12, 270, -12, 270)
 
 [node name="Player" parent="." unique_id=1147577923 instance=ExtResource("1_player")]
+
+[node name="Door" parent="." instance=ExtResource("2_door")]
+position = Vector2(360, 0)
+destination_scene = ExtResource("3_destination")
