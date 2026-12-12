@@ -6,7 +6,7 @@
 
 1. Встановіть Godot **4.8**.
 2. Відкрийте `godot/project.godot` у Godot Project Manager.
-3. Запустіть проєкт кнопкою **Run Project** (F6 запускає поточну сцену).
+3. Запустіть проєкт кнопкою **Run Project** (F5) або поточну сцену клавішею F6.
 
 Для командної роботи встановіть GitHub Desktop. Покрокова інструкція — у [CONTRIBUTING.md](CONTRIBUTING.md).
 
