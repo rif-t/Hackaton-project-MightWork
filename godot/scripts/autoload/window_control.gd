@@ -1,6 +1,6 @@
 extends Node
 
-var _fullscreen = false
+var _fullscreen = true
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_fullscreen"):
