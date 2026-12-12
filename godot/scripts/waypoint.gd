@@ -28,4 +28,5 @@ func _on_button_pressed() -> void:
 	starter.disabled = false
 
 func _on_starter_pressed() -> void:
+	RescueClock.start_new_run()
 	get_tree().change_scene_to_packed(level)
