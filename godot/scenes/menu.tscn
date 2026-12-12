@@ -1,17 +1,27 @@
 [gd_scene format=3 uid="uid://cx5grlhnriksr"]
 
+[ext_resource type="Script" uid="uid://chxrpcbjeb2nv" path="res://scripts/menu.gd" id="1_vjb58"]
+[ext_resource type="Texture2D" uid="uid://b72px44o3sqhl" path="res://assets/For Main Menu/BG_for_menu.png" id="1_yqeox"]
+[ext_resource type="Script" uid="uid://00dsh4isfdlu" path="res://scripts/camera_controls.gd" id="3_con2f"]
+[ext_resource type="PackedScene" uid="uid://cyulsy1ce2cu1" path="res://scenes/Other/waypoint.tscn" id="4_mhnvy"]
+
 [node name="Menu" type="Node2D" unique_id=267312109]
+script = ExtResource("1_vjb58")
 
-[node name="MightWork" type="Label" parent="." unique_id=1708926205]
-offset_left = 1.0
-offset_top = 622.0
-offset_right = 87.0
-offset_bottom = 645.0
-text = "MightWork"
+[node name="BgForMenu" type="Sprite2D" parent="." unique_id=706529592]
+texture = ExtResource("1_yqeox")
 
-[node name="Version" type="Label" parent="." unique_id=436835734]
-offset_left = 1091.0
-offset_top = 626.0
-offset_right = 1177.0
-offset_bottom = 649.0
-text = "v1.0.0a"
+[node name="Camera2D" type="Camera2D" parent="." unique_id=990343062]
+zoom = Vector2(0.8, 0.8)
+limit_left = -1080
+limit_top = -1080
+limit_right = 1080
+limit_bottom = 1080
+position_smoothing_enabled = true
+position_smoothing_speed = 15.0
+script = ExtResource("3_con2f")
+
+[node name="Waypoints" type="Node2D" parent="." unique_id=789065874]
+
+[node name="Waypoint" parent="Waypoints" unique_id=803711859 instance=ExtResource("4_mhnvy")]
+position = Vector2(-378, -289)

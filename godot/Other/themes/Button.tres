@@ -1,0 +1,48 @@
+[gd_resource type="Theme" format=3 uid="uid://dec3keaun75yb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c3t78"]
+bg_color = Color(0.46929657, 0.46929657, 0.4692964, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.11710929, 0.117109336, 0.11710922, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wwfeh"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nv5g4"]
+bg_color = Color(0.24405202, 0.24405205, 0.244052, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_swjrb"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4b6hc"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+
+[resource]
+Button/styles/disabled = SubResource("StyleBoxFlat_c3t78")
+Button/styles/focus = SubResource("StyleBoxFlat_wwfeh")
+Button/styles/hover = SubResource("StyleBoxFlat_nv5g4")
+Button/styles/normal = SubResource("StyleBoxFlat_swjrb")
+Button/styles/pressed = SubResource("StyleBoxFlat_4b6hc")
