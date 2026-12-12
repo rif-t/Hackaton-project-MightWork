@@ -5,8 +5,14 @@ signal finished(succeeded: bool)
 signal cancel_requested
 
 const KEY_ANGLE_STEP := PI / 4.0
-const MIN_WRAP_ANGLE := TAU
-const MIN_USED_FRACTION := 0.96
+const WRAP_RADIUS_FACTOR := 1.35
+const MIN_POINTER_MOVE_FACTOR := 0.015
+const WRAP_PATH_TOLERANCE_FACTOR := 0.16
+const TENSION_PULL_DISTANCE_FACTOR := 0.7
+const MIN_WRAP_ANGLE_STEP := 0.008
+const MAX_WRAP_ANGLE_STEP := PI / 3.0
+const LENGTH_EPSILON := 0.0001
+const COVERAGE_EPSILON := 0.001
 
 var _item: ItemData
 var _injury: PatientInjury
@@ -15,14 +21,16 @@ var _touch_index := -1
 var _finished := false
 var _used_length := 0.0
 var _wrap_progress := 0.0
+var _tension := 0.0
 var _pressure := 0.0
 var _last_pointer := Vector2.ZERO
 var _marker_position := Vector2.ZERO
 var _last_angle := 0.0
-var _last_key_position := Vector2.ZERO
+var _last_position_on_wrap_path := true
+var _wrap_direction := 0
 var _last_key_progress := 0.0
 var _key_positions: Array[Vector2] = []
-var _stretch_samples: Array[float] = []
+var failure_reason := ""
 
 
 func begin(item: ItemData, injury: PatientInjury) -> void:
@@ -33,13 +41,16 @@ func begin(item: ItemData, injury: PatientInjury) -> void:
 	_finished = false
 	_used_length = 0.0
 	_wrap_progress = 0.0
+	_tension = 0.0
 	_pressure = 0.0
+	_wrap_direction = 0
+	_last_key_progress = 0.0
+	failure_reason = ""
 	_key_positions.clear()
-	_stretch_samples.clear()
 	_marker_position = _start_marker()
 	_last_pointer = _marker_position
-	_last_key_position = _marker_position
-	_last_key_progress = 0.0
+	_last_angle = (_marker_position - _arm_center()).angle()
+	_last_position_on_wrap_path = true
 	queue_redraw()
 
 
@@ -49,7 +60,6 @@ func cancel() -> void:
 	_item = null
 	_injury = null
 	_key_positions.clear()
-	_stretch_samples.clear()
 	queue_redraw()
 
 
@@ -67,6 +77,7 @@ func _draw() -> void:
 
 	var center := _arm_center()
 	var base_radius := _base_radius()
+	var wrap_radius := base_radius * WRAP_RADIUS_FACTOR
 	var arm_radius := base_radius * (1.0 - _pressure * 0.28)
 	var item_color := _item.pressure_color
 
@@ -79,8 +90,11 @@ func _draw() -> void:
 	draw_circle(center, base_radius * 1.25, Color("322b25"))
 	draw_circle(center, arm_radius, Color("c58f6e"))
 	draw_circle(center + Vector2(0.0, arm_radius * 0.2), arm_radius * 0.14, Color("9f594d"))
-	draw_arc(center, base_radius * 1.35, 0.0, TAU, 96, item_color * Color(1.0, 1.0, 1.0, 0.28), 2.0, true)
+	draw_arc(center, wrap_radius, 0.0, TAU, 96, item_color * Color(1.0, 1.0, 1.0, 0.28), 2.0, true)
 	draw_arc(center, arm_radius, 0.0, TAU, 96, Color("e2b291"), 3.0, true)
+	if _tension > 0.0:
+		var wrap_point := center + Vector2.RIGHT.rotated(_last_angle) * wrap_radius
+		draw_line(wrap_point, _marker_position, item_color, 4.0, true)
 
 	if _key_positions.size() > 0:
 		var trail := PackedVector2Array()
@@ -102,18 +116,42 @@ func _draw() -> void:
 	var graph_height := minf(96.0, size.y * 0.18)
 	var graph_rect := Rect2(Vector2((size.x - graph_width) * 0.5, size.y - graph_height - 28.0), Vector2(graph_width, graph_height))
 	_draw_pressure_curve(graph_rect, item_color)
-
-	var used_fraction := _used_fraction()
-	var instruction := "Веди бинт по колу й сильніше розтягуй між позиціями, щоб підняти тиск."
-	draw_string(ThemeDB.fallback_font, Vector2(20.0, center.y + base_radius * 1.35 + 20.0), instruction, HORIZONTAL_ALIGNMENT_CENTER, size.x - 40.0, 14, Color("c3c0b3"))
 	draw_string(
 		ThemeDB.fallback_font,
-		Vector2(graph_rect.position.x, graph_rect.position.y - 10.0),
-		"Тиск %d%%   ·   Використано бинта %d%%   ·   Поріг %d%%" % [
+		Vector2(20.0, center.y + wrap_radius + 12.0),
+		"Обмотай рану на %.1f оберти." % _injury.required_wraps,
+		HORIZONTAL_ALIGNMENT_CENTER,
+		size.x - 40.0,
+		14,
+		Color("c3c0b3")
+	)
+	draw_string(
+		ThemeDB.fallback_font,
+		Vector2(20.0, center.y + wrap_radius + 30.0),
+		"Потягни бинт від кола, щоб підняти тиск.",
+		HORIZONTAL_ALIGNMENT_CENTER,
+		size.x - 40.0,
+		14,
+		Color("c3c0b3")
+	)
+	draw_string(
+		ThemeDB.fallback_font,
+		Vector2(graph_rect.position.x, graph_rect.position.y - 29.0),
+		"Тиск %d%% / %d%%   ·   Покриття %.1f / %.1f" % [
 			roundi(_pressure * 100.0),
-			roundi(used_fraction * 100.0),
-			roundi(_injury.required_pressure * 100.0)
+			roundi(_injury.required_pressure * 100.0),
+			_wrap_progress / TAU,
+			_injury.required_wraps
 		],
+		HORIZONTAL_ALIGNMENT_LEFT,
+		graph_width,
+		14,
+		Color("ddd8c9")
+	)
+	draw_string(
+		ThemeDB.fallback_font,
+		Vector2(graph_rect.position.x, graph_rect.position.y - 12.0),
+		"Залишок бинта %.1f / %.1f од." % [maxf(0.0, _item.bandage_length - _used_length), _item.bandage_length],
 		HORIZONTAL_ALIGNMENT_LEFT,
 		graph_width,
 		14,
@@ -156,8 +194,7 @@ func _begin_drag(position: Vector2, touch_index: int) -> void:
 	_marker_position = position
 	_last_pointer = position
 	_last_angle = (position - _arm_center()).angle()
-	_last_key_position = position
-	_last_key_progress = _wrap_progress
+	_last_position_on_wrap_path = absf(position.distance_to(_arm_center()) - _base_radius() * WRAP_RADIUS_FACTOR) <= _base_radius() * WRAP_PATH_TOLERANCE_FACTOR
 	queue_redraw()
 
 
@@ -165,49 +202,57 @@ func _move_bandage(position: Vector2) -> void:
 	if not _dragging or _finished:
 		return
 	var base_radius := _base_radius()
-	var distance := position.distance_to(_last_pointer)
-	if distance <= 0.1:
+	if position.distance_to(_last_pointer) < base_radius * MIN_POINTER_MOVE_FACTOR:
 		return
-	var current_angle := (position - _arm_center()).angle()
-	var angle_delta := wrapf(current_angle - _last_angle, -PI, PI)
-	_wrap_progress += angle_delta
-	_used_length = minf(_used_length + distance / base_radius, _item.bandage_length)
 
-	var key_progress := _wrap_progress - _last_key_progress
-	if absf(key_progress) >= KEY_ANGLE_STEP:
-		var segment_angle := minf(absf(key_progress), PI)
-		var expected_chord := 2.0 * base_radius * 1.35 * sin(segment_angle * 0.5)
-		var actual_chord := _last_key_position.distance_to(position)
-		var stretch := clampf(actual_chord / maxf(expected_chord, base_radius * 0.12), 0.0, 1.0)
-		_stretch_samples.append(stretch)
-		_key_positions.append(position)
-		_last_key_position = position
-		_last_key_progress = _wrap_progress
+	var center := _arm_center()
+	var current_angle := (position - center).angle()
+	var radial_distance := position.distance_to(center)
+	var wrap_radius := base_radius * WRAP_RADIUS_FACTOR
+	var on_wrap_path := absf(radial_distance - wrap_radius) <= base_radius * WRAP_PATH_TOLERANCE_FACTOR
+	var angle_delta := wrapf(current_angle - _last_angle, -PI, PI)
+	var tension_distance := radial_distance - wrap_radius - base_radius * WRAP_PATH_TOLERANCE_FACTOR
+	_tension = clampf(tension_distance / (base_radius * TENSION_PULL_DISTANCE_FACTOR), 0.0, 1.0) if not on_wrap_path else 0.0
+	_pressure = _item.pressure_at(_tension)
+
+	if on_wrap_path and _last_position_on_wrap_path:
+		var absolute_angle_delta := absf(angle_delta)
+		if absolute_angle_delta >= MIN_WRAP_ANGLE_STEP and absolute_angle_delta <= MAX_WRAP_ANGLE_STEP:
+			var movement_direction := 1 if angle_delta > 0.0 else -1
+			if _wrap_direction == 0:
+				_wrap_direction = movement_direction
+			if movement_direction == _wrap_direction:
+				_consume_wrap_angle(absolute_angle_delta, position)
 
 	_last_pointer = position
 	_last_angle = current_angle
+	_last_position_on_wrap_path = on_wrap_path
 	_marker_position = position
-	_update_pressure()
-
-
-func _update_pressure() -> void:
-	var average_stretch := 0.0
-	if not _stretch_samples.is_empty():
-		var total_stretch := 0.0
-		for stretch in _stretch_samples:
-			total_stretch += stretch
-		average_stretch = total_stretch / _stretch_samples.size()
-	_pressure = _item.pressure_at(_used_fraction() * average_stretch)
+	_update_result()
 	queue_redraw()
 
-	if (
-		absf(_wrap_progress) >= MIN_WRAP_ANGLE
-		and _used_fraction() >= MIN_USED_FRACTION
-		and _pressure >= _injury.required_pressure
-	):
-		_finish(true)
-	elif _used_fraction() >= 1.0:
+
+func _consume_wrap_angle(angle: float, position: Vector2) -> void:
+	var remaining_length := maxf(0.0, _item.bandage_length - _used_length)
+	var accepted_angle := minf(angle, remaining_length / WRAP_RADIUS_FACTOR)
+	_wrap_progress += accepted_angle
+	_used_length = minf(_used_length + accepted_angle * WRAP_RADIUS_FACTOR, _item.bandage_length)
+	while _wrap_progress - _last_key_progress >= KEY_ANGLE_STEP:
+		_key_positions.append(position)
+		_last_key_progress += KEY_ANGLE_STEP
+	if _used_length >= _item.bandage_length - LENGTH_EPSILON:
+		_used_length = _item.bandage_length
+		_update_result()
+
+
+func _update_result() -> void:
+	if _item == null or _injury == null or _finished:
+		return
+	var coverage_met := _wrap_progress + COVERAGE_EPSILON >= _injury.required_wraps * TAU
+	if _used_length >= _item.bandage_length - LENGTH_EPSILON:
 		_finish(false)
+	elif coverage_met and _pressure >= _injury.required_pressure:
+		_finish(true)
 
 
 func _finish(succeeded: bool) -> void:
@@ -215,6 +260,17 @@ func _finish(succeeded: bool) -> void:
 		return
 	_finished = true
 	_dragging = false
+	if not succeeded:
+		var coverage_missing := _wrap_progress + COVERAGE_EPSILON < _injury.required_wraps * TAU
+		var pressure_missing := _pressure < _injury.required_pressure
+		if coverage_missing and pressure_missing:
+			failure_reason = "покриття й тиску"
+		elif coverage_missing:
+			failure_reason = "покриття"
+		elif pressure_missing:
+			failure_reason = "тиску"
+		else:
+			failure_reason = "матеріалу"
 	finished.emit(succeeded)
 
 
@@ -223,6 +279,11 @@ func _end_drag(touch_index: int) -> void:
 		return
 	_dragging = false
 	_touch_index = -1
+	_tension = 0.0
+	_pressure = 0.0
+	_marker_position = _arm_center() + Vector2.RIGHT.rotated(_last_angle) * _base_radius() * WRAP_RADIUS_FACTOR
+	_last_pointer = _marker_position
+	_last_position_on_wrap_path = true
 	queue_redraw()
 
 
@@ -234,32 +295,16 @@ func _draw_pressure_curve(rect: Rect2, color: Color) -> void:
 
 	var graph := PackedVector2Array()
 	for index in range(33):
-		var amount := float(index) / 32.0
-		var force := _item.pressure_at(amount * _average_stretch())
-		graph.append(Vector2(rect.position.x + amount * rect.size.x, rect.end.y - force * rect.size.y))
+		var tension := float(index) / 32.0
+		var pressure := _item.pressure_at(tension)
+		graph.append(Vector2(rect.position.x + tension * rect.size.x, rect.end.y - pressure * rect.size.y))
 	if graph.size() > 1:
 		draw_polyline(graph, color, 3.0, true)
 
-	var used_fraction := _used_fraction()
-	var marker := Vector2(rect.position.x + used_fraction * rect.size.x, rect.end.y - _pressure * rect.size.y)
+	var marker := Vector2(rect.position.x + _tension * rect.size.x, rect.end.y - _pressure * rect.size.y)
 	draw_circle(marker, 5.0, Color("f1e6cf"))
 	draw_string(ThemeDB.fallback_font, rect.position + Vector2(4.0, rect.size.y - 7.0), "0", HORIZONTAL_ALIGNMENT_LEFT, -1.0, 12, Color("aaa899"))
-	draw_string(ThemeDB.fallback_font, rect.end + Vector2(-18.0, -7.0), "100", HORIZONTAL_ALIGNMENT_LEFT, -1.0, 12, Color("aaa899"))
-
-
-func _average_stretch() -> float:
-	if _stretch_samples.is_empty():
-		return 0.0
-	var total_stretch := 0.0
-	for stretch in _stretch_samples:
-		total_stretch += stretch
-	return total_stretch / _stretch_samples.size()
-
-
-func _used_fraction() -> float:
-	if _item == null or _item.bandage_length <= 0.0:
-		return 0.0
-	return clampf(_used_length / _item.bandage_length, 0.0, 1.0)
+	draw_string(ThemeDB.fallback_font, rect.end + Vector2(-58.0, -7.0), "НАТЯГ", HORIZONTAL_ALIGNMENT_LEFT, -1.0, 12, Color("aaa899"))
 
 
 func _arm_center() -> Vector2:
@@ -271,7 +316,7 @@ func _base_radius() -> float:
 
 
 func _start_marker() -> Vector2:
-	return _arm_center() + Vector2(0.0, -_base_radius() * 1.35)
+	return _arm_center() + Vector2(0.0, -_base_radius() * WRAP_RADIUS_FACTOR)
 
 
 func _cancel_rect() -> Rect2:

@@ -204,6 +204,7 @@ func _on_bandage_finished(succeeded: bool) -> void:
 	var patient := _patient
 	var injury_index := _selected_injury_index
 	var item := _selected_item
+	var failure_reason := bandage_minigame.failure_reason
 	if not is_instance_valid(patient) or item == null:
 		return
 	_selected_item = null
@@ -217,7 +218,7 @@ func _on_bandage_finished(succeeded: bool) -> void:
 		_inventory.consume_item(item)
 	feedback_label.add_theme_color_override("font_color", Color("bd8776"))
 	_refresh_supply_choices()
-	feedback_label.text = "Бинт використано, але тиску забракло. Кровотечу не зупинено."
+	feedback_label.text = "Бинт закінчився: бракувало %s. Кровотечу не зупинено." % failure_reason
 
 
 func _refresh_supply_choices() -> void:

@@ -13,3 +13,4 @@ hotspot_radius = 0.07
 required_item_tags = PackedStringArray("bandage")
 required_item_name = "Перев'язувальний пакет або шарф"
 required_pressure = 0.88
+required_wraps = 2.0
