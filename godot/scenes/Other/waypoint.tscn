@@ -9,6 +9,7 @@
 [node name="Waypoint" type="Node2D" unique_id=803711859]
 script = ExtResource("1_k2m4k")
 level = ExtResource("2_oxdia")
+mission = "01 · Ринок"
 description = "Вибух сколихнув ринок. Знайдіть постраждалого, аптечний пакет і проведіть огляд."
 
 [node name="Itself" type="Sprite2D" parent="." unique_id=631190246]
@@ -21,27 +22,29 @@ custom_minimum_size = Vector2(300, 220)
 offset_left = -150.0
 offset_top = -220.0
 offset_right = 150.0
-offset_bottom = 0.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme = ExtResource("2_aqjn1")
 
-[node name="Content" type="VBoxContainer" parent="Desc"]
+[node name="Content" type="VBoxContainer" parent="Desc" unique_id=1556581648]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 4
 
-[node name="MissionLabel" type="Label" parent="Desc/Content"]
+[node name="MissionLabel" type="Label" parent="Desc/Content" unique_id=423445181]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.72, 0.69, 0.56, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 15
-text = "01 · Ринок"
 
 [node name="Label" type="Label" parent="Desc/Content" unique_id=126765085]
 custom_minimum_size = Vector2(0, 96)
+custom_maximum_size = Vector2(295, 125)
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.86, 0.84, 0.77, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.72130203, 0.72130215, 0.721302, 1)
+theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 17
-text = ""
 autowrap_mode = 3
 visible_characters_behavior = 1
 
@@ -53,10 +56,10 @@ text = "Почати"
 
 [node name="Button" type="Button" parent="." unique_id=1886226582]
 modulate = Color(1, 1, 1, 0)
-offset_left = -48.0
-offset_top = -48.0
-offset_right = 48.0
-offset_bottom = 48.0
+offset_left = -25.0
+offset_top = -33.0
+offset_right = 25.0
+offset_bottom = 16.0
 
 [connection signal="pressed" from="Desc/Content/Starter" to="." method="_on_starter_pressed"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
