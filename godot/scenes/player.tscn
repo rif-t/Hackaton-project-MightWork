@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://d3imk8pgdw8ng"]
 
 [ext_resource type="Script" uid="uid://b3qxkfqyc1h3h" path="res://scripts/player.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/rostic/rostik.png" id="2"]
-[ext_resource type="PackedScene" path="res://scenes/inventory_ui.tscn" id="4_inventory_ui"]
+[ext_resource type="Texture2D" uid="uid://pafw1qfxys5g" path="res://assets/rostic/rostik.png" id="2"]
+[ext_resource type="PackedScene" uid="uid://cg3ytxhnka3j7" path="res://scenes/inventory_ui.tscn" id="4_inventory_ui"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
 size = Vector2(38, 12)
@@ -154,18 +154,19 @@ shape = SubResource("RectangleShape2D_player")
 collision_layer = 0
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=155782609]
 shape = SubResource("CircleShape2D_interaction_range")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1510572692]
 
-[node name="InventoryUI" parent="CanvasLayer" instance=ExtResource("4_inventory_ui")]
+[node name="InventoryUI" parent="CanvasLayer" unique_id=240723088 instance=ExtResource("4_inventory_ui")]
 
 [node name="Move Controller" type="VirtualJoystick" parent="CanvasLayer" unique_id=1627852930]
-offset_left = 115.0
-offset_top = 497.0
-offset_right = 155.0
-offset_bottom = 537.0
+offset_left = 104.0
+offset_top = 455.0
+offset_right = 210.0
+offset_bottom = 561.0
+joystick_mode = 1
 joystick_size = 200.0
 tip_size = 100.0
 deadzone_ratio = 0.15

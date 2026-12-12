@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cyulsy1ce2cu1"]
 
 [ext_resource type="Texture2D" uid="uid://nuxmsao2m44t" path="res://assets/For waypoint/Untitled.svg" id="1_7grie"]
-[ext_resource type="Script" uid="uid://bs51way2u8r0h" path="res://scenes/Other/waypoint.gd" id="1_k2m4k"]
+[ext_resource type="Script" uid="uid://bs51way2u8r0h" path="res://scripts/waypoint.gd" id="1_k2m4k"]
 [ext_resource type="Theme" uid="uid://0jo610c1j34g" path="res://Other/themes/new_theme.tres" id="2_aqjn1"]
 [ext_resource type="PackedScene" uid="uid://deekvlwf4sd4k" path="res://scenes/first_level/level_1_0.tscn" id="2_oxdia"]
 [ext_resource type="Theme" uid="uid://dec3keaun75yb" path="res://Other/themes/Button.tres" id="4_iicbf"]
@@ -9,6 +9,7 @@
 [node name="Waypoint" type="Node2D" unique_id=803711859]
 script = ExtResource("1_k2m4k")
 level = ExtResource("2_oxdia")
+description = "You were in the market when something terrible happened....."
 
 [node name="Itself" type="Sprite2D" parent="." unique_id=631190246]
 position = Vector2(0, 8.999999)
@@ -31,10 +32,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 15
-text = "Something about Script"
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 17
+text = "Placeholder"
 horizontal_alignment = 1
 autowrap_mode = 3
+visible_characters_behavior = 1
 
 [node name="Starter" type="Button" parent="Desc" unique_id=1591013829]
 layout_mode = 0
