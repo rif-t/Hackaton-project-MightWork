@@ -7,3 +7,5 @@ Desktop.ini
 *.log
 *.exe
 bin/
+*.apk
+*.aar
