@@ -17,12 +17,12 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -180.0
+offset_left = -200.0
 offset_top = 20.0
 offset_right = -20.0
 offset_bottom = 88.0
 grow_horizontal = 0
-text = "Inventory"
+text = "Сумка"
 
 [node name="InventoryBackdrop" type="ColorRect" parent="." unique_id=2072049695]
 visible = false
@@ -57,7 +57,7 @@ anchor_right = 1.0
 offset_top = 80.0
 offset_bottom = 112.0
 grow_horizontal = 2
-text = "Picked up"
+text = "Підібрано"
 horizontal_alignment = 1
 
 [node name="PickupPrompt" type="Label" parent="." unique_id=1137537514]
@@ -73,9 +73,9 @@ offset_right = -128.0
 offset_bottom = -48.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_colors/font_color = Color(0.72, 0.94, 1, 1)
+theme_override_colors/font_color = Color(0.72, 0.70, 0.60, 1)
 theme_override_font_sizes/font_size = 20
-text = "PICK UP"
+text = "Підняти"
 horizontal_alignment = 2
 vertical_alignment = 1
 
@@ -100,12 +100,12 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 26
-text = "FIELD PACK"
+text = "Спорядження"
 
 [node name="CloseButton" type="Button" parent="InventoryPanel/PanelContent/Header" unique_id=1493655132]
-custom_minimum_size = Vector2(104, 48)
+custom_minimum_size = Vector2(104, 52)
 layout_mode = 2
-text = "CLOSE"
+text = "Готово"
 
 [node name="Divider" type="HSeparator" parent="InventoryPanel/PanelContent" unique_id=42439877]
 layout_mode = 2

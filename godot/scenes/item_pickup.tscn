@@ -15,11 +15,3 @@ scale = Vector2(0.65, 0.65)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2054127651]
 shape = SubResource("CircleShape2D")
-
-[node name="NameLabel" type="Label" parent="." unique_id=1878168300]
-offset_left = -52.0
-offset_top = 22.0
-offset_right = 52.0
-offset_bottom = 44.0
-theme_override_font_sizes/font_size = 14
-horizontal_alignment = 1

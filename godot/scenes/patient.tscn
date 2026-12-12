@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://1dnedf5oxu14"]
+
+[ext_resource type="Script" uid="uid://ydq1l0rasdvm" path="res://scripts/casualty.gd" id="1_casualty"]
+[ext_resource type="Texture2D" uid="uid://b7dnycw0bqcel" path="res://assets/Bodys/nikita.png" id="2_nikita"]
+[ext_resource type="Script" uid="uid://b7cfjqjcv2mpx" path="res://scripts/patient_injury.gd" id="3_injury_type"]
+[ext_resource type="Resource" uid="uid://b2owmreja72gj" path="res://injuries/nikita_wound.tres" id="4_wound"]
+[ext_resource type="Script" uid="uid://dslk1wgi4mbq8" path="res://scripts/patient_hotspot_preview.gd" id="5_hotspot_preview"]
+
+[sub_resource type="CircleShape2D" id="CasualtyShape"]
+radius = 14.0
+
+[node name="Nikita" type="Area2D" unique_id=103428506]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_casualty")
+display_name = "Нікіта"
+body_texture = ExtResource("2_nikita")
+injuries = Array[ExtResource("3_injury_type")]([ExtResource("4_wound")])
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1794000161]
+position = Vector2(-1, -4)
+scale = Vector2(2, 2)
+texture = ExtResource("2_nikita")
+
+[node name="HotspotPreview" type="Node2D" parent="Sprite2D" unique_id=957882604]
+position = Vector2(0, 0)
+scale = Vector2(1, 1)
+script = ExtResource("5_hotspot_preview")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2126740917]
+position = Vector2(6, 38)
+shape = SubResource("CasualtyShape")

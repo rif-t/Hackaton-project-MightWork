@@ -1,16 +1,16 @@
 [gd_resource type="Theme" format=3 uid="uid://0jo610c1j34g"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7grie"]
-bg_color = Color(0, 0, 0, 0.5058824)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxFlat" id="FieldCard"]
+bg_color = Color(0.13, 0.14, 0.12, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.36, 0.37, 0.31, 1)
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
 
 [resource]
-Panel/styles/panel = SubResource("StyleBoxFlat_7grie")
+Panel/styles/panel = SubResource("FieldCard")

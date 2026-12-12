@@ -6,7 +6,7 @@ var last_touch_pos := Vector2.ZERO
 @export var sensivity : float = 2
 @export_range(0, 1) var sensivity_pers : float = 0.5
 
-func _input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		if event.pressed:
 			dragging = true

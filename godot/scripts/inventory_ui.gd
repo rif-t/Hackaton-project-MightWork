@@ -24,16 +24,16 @@ func _ready() -> void:
 	interact_button.hide()
 	pickup_prompt.hide()
 	interact_button.text = ""
-	interact_button.icon = _make_pixel_e_icon()
+	interact_button.icon = _make_action_icon()
 	interact_button.expand_icon = true
 	interact_button.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	interact_button.custom_minimum_size = Vector2(88, 88)
-	interact_button.tooltip_text = "Pick up nearby item"
+	interact_button.custom_minimum_size = Vector2(112, 112)
+	interact_button.tooltip_text = "Взаємодіяти з предметом поруч"
 	for style_name in [&"normal", &"hover", &"pressed", &"focus", &"disabled"]:
 		interact_button.add_theme_stylebox_override(style_name, StyleBoxEmpty.new())
 	var panel_style := StyleBoxFlat.new()
 	panel_style.bg_color = Color("171a19")
-	panel_style.border_color = Color("5a574a")
+	panel_style.border_color = Color("3c3b33")
 	panel_style.set_border_width_all(2)
 	panel_style.set_corner_radius_all(4)
 	panel_style.content_margin_left = 18
@@ -53,11 +53,12 @@ func setup(source: Inventory) -> void:
 	_refresh_items()
 
 
-func set_nearby_item(item: ItemData) -> void:
-	interact_button.visible = item != null
-	pickup_prompt.visible = item != null
-	if item != null:
-		pickup_prompt.text = "PICK UP\n" + item.display_name
+func set_interaction_prompt(prompt: String) -> void:
+	interact_button.visible = not prompt.is_empty()
+	pickup_prompt.visible = not prompt.is_empty()
+	if pickup_prompt.text != prompt:
+		pickup_prompt.text = prompt
+	interact_button.tooltip_text = prompt.replace("\n", " ")
 
 
 func _toggle_inventory() -> void:
@@ -76,13 +77,17 @@ func _set_inventory_open(is_open: bool) -> void:
 		_refresh_items()
 
 
+func close_inventory() -> void:
+	_set_inventory_open(false)
+
+
 func _refresh_items() -> void:
 	items_list.add_theme_constant_override("separation", 12)
 	for child in items_list.get_children():
 		child.queue_free()
 	if inventory == null or inventory.items.is_empty():
 		var empty_label := Label.new()
-		empty_label.text = "Your inventory is empty"
+		empty_label.text = "У рюкзаку поки порожньо"
 		empty_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		empty_label.add_theme_color_override("font_color", Color("a9a394"))
 		items_list.add_child(empty_label)
@@ -113,25 +118,21 @@ func _refresh_items() -> void:
 		details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var name_label := Label.new()
 		name_label.text = item.display_name
-		name_label.add_theme_font_size_override("font_size", 24)
+		name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		name_label.add_theme_font_size_override("font_size", 20)
 		name_label.add_theme_color_override("font_color", Color("e6dfcc"))
 		details.add_child(name_label)
-		if not item.tags.is_empty():
-			var tags_label := Label.new()
-			tags_label.text = " · ".join(item.tags)
-			tags_label.add_theme_color_override("font_color", Color("aaa493"))
-			details.add_child(tags_label)
 		row.add_child(details)
 
 
 func _style_button(button: Button) -> void:
-	button.add_theme_color_override("font_color", Color("ded7c5"))
-	button.add_theme_color_override("font_hover_color", Color("f0e4c0"))
+	button.add_theme_color_override("font_color", Color("d7d1c2"))
+	button.add_theme_color_override("font_hover_color", Color("e1dac8"))
 	button.add_theme_font_size_override("font_size", 18)
 	for state in [&"normal", &"hover", &"pressed", &"focus"]:
 		var style := StyleBoxFlat.new()
 		style.bg_color = Color("252824") if state == &"normal" else Color("34372e")
-		style.border_color = Color("716648")
+		style.border_color = Color("4b4a40")
 		style.set_border_width_all(1)
 		style.set_corner_radius_all(3)
 		style.content_margin_left = 12
@@ -141,7 +142,7 @@ func _style_button(button: Button) -> void:
 		button.add_theme_stylebox_override(state, style)
 
 
-func _make_pixel_e_icon() -> Texture2D:
+func _make_action_icon() -> Texture2D:
 	var image := Image.create(32, 32, false, Image.FORMAT_RGBA8)
 	for y in range(32):
 		for x in range(32):
@@ -149,14 +150,13 @@ func _make_pixel_e_icon() -> Texture2D:
 			var dy := y - 15
 			var distance := dx * dx + dy * dy
 			if distance <= 225:
-				image.set_pixel(x, y, Color("092735") if distance >= 196 else Color("48d7e5"))
-	var letter := ["11111", "10000", "10000", "11110", "10000", "10000", "11111"]
-	for row in range(letter.size()):
-		for column in range(letter[row].length()):
-			if letter[row][column] == "1":
-				for pixel_y in range(2):
-					for pixel_x in range(2):
-						image.set_pixel(11 + column * 2 + pixel_x, 9 + row * 2 + pixel_y, Color("092735"))
+				image.set_pixel(x, y, Color("292a25") if distance >= 196 else Color("89836a"))
+	for y in range(10, 22):
+		for x in range(13, 19):
+			image.set_pixel(x, y, Color("292a25"))
+	for y in range(13, 19):
+		for x in range(10, 22):
+			image.set_pixel(x, y, Color("292a25"))
 	return ImageTexture.create_from_image(image)
 
 
