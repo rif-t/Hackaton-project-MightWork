@@ -149,10 +149,10 @@ shape = SubResource("RectangleShape2D_player")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1510572692]
 
 [node name="Move Controller" type="VirtualJoystick" parent="CanvasLayer" unique_id=1627852930]
-offset_left = 82.0
-offset_top = 522.0
-offset_right = 122.0
-offset_bottom = 562.0
+offset_left = 115.0
+offset_top = 497.0
+offset_right = 155.0
+offset_bottom = 537.0
 joystick_size = 200.0
 tip_size = 100.0
 deadzone_ratio = 0.15
