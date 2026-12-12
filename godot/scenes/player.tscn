@@ -1,20 +1,129 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://d3imk8pgdw8ng"]
 
-[ext_resource type="Script" path="res://scripts/player.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/placeholder.png" id="2"]
+[ext_resource type="Script" uid="uid://b3qxkfqyc1h3h" path="res://scripts/player.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://d2w8m8kjn5uu0" path="res://assets/placeholder.png" id="2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
-size = Vector2(16, 8)
+size = Vector2(38, 12)
 
-[node name="Player" type="CharacterBody2D"]
+[sub_resource type="Animation" id="Animation_g2els"]
+resource_name = "Idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2, 1.88), Vector2(2, 2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 4), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_qhqgy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dqkch"]
+resource_name = "Walk"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333335, 0.5, 0.73333335, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2, 1.825), Vector2(2, 2), Vector2(2, 1.825), Vector2(2, 2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333335, 0.5, 0.73333335, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 4), Vector2(0, 0), Vector2(0, 4), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dqkch"]
+_data = {
+&"Idle": SubResource("Animation_g2els"),
+&"RESET": SubResource("Animation_qhqgy"),
+&"Walk": SubResource("Animation_dqkch")
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=1695855469]
 collision_layer = 2
-collision_mask = 1
 script = ExtResource("1")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("2")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1735433004]
 scale = Vector2(2, 2)
+texture = ExtResource("2")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 26)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=701928717]
+position = Vector2(-3, 48)
 shape = SubResource("RectangleShape2D_player")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1510572692]
+
+[node name="Move Controller" type="VirtualJoystick" parent="CanvasLayer" unique_id=1627852930]
+offset_left = 65.0
+offset_top = 550.0
+offset_right = 105.0
+offset_bottom = 590.0
+deadzone_ratio = 0.1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1124740019]
+libraries/ = SubResource("AnimationLibrary_dqkch")
+autoplay = &"Idle"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=202362]
+zoom = Vector2(1.485, 1.485)
+limit_left = -480
+limit_top = -280
+limit_right = 480
+limit_bottom = 280
