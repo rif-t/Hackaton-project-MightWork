@@ -96,8 +96,9 @@ _data = {
 &"Walk": SubResource("Animation_dqkch")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=1695855469]
+[node name="Player" type="CharacterBody2D" unique_id=1695855469 groups=["player"]]
 collision_layer = 2
+collision_mask = 1
 script = ExtResource("1")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1735433004]
