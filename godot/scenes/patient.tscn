@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://b7cfjqjcv2mpx" path="res://scripts/patient_injury.gd" id="3_injury_type"]
 [ext_resource type="Resource" uid="uid://b2owmreja72gj" path="res://injuries/nikita_wound.tres" id="4_wound"]
 [ext_resource type="Script" uid="uid://dslk1wgi4mbq8" path="res://scripts/patient_hotspot_preview.gd" id="5_hotspot_preview"]
+[ext_resource type="Texture2D" path="res://assets/Bodys/Nikita_bigger.png" id="6_analysis_texture"]
 
 [sub_resource type="CircleShape2D" id="CasualtyShape"]
 radius = 14.0
@@ -15,6 +16,7 @@ collision_mask = 0
 script = ExtResource("1_casualty")
 display_name = "Нікіта"
 body_texture = ExtResource("2_nikita")
+analysis_texture = ExtResource("6_analysis_texture")
 injuries = Array[ExtResource("3_injury_type")]([ExtResource("4_wound")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1794000161]

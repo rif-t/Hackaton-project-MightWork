@@ -6,6 +6,7 @@ signal state_changed
 
 @export var display_name := "Casualty"
 @export var body_texture: Texture2D
+@export var analysis_texture: Texture2D
 @export var injuries: Array[PatientInjury] = []
 
 var _discovered: Array[bool] = []
@@ -30,6 +31,10 @@ func discover_injury(index: int) -> bool:
 
 func get_injury(index: int) -> PatientInjury:
 	return injuries[index] if _valid_injury_index(index) else null
+
+
+func get_analysis_texture() -> Texture2D:
+	return analysis_texture if analysis_texture != null else body_texture
 
 
 func get_discovered_flags() -> Array[bool]:

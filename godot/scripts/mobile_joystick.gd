@@ -41,8 +41,8 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 
 
-func _update_output(position: Vector2) -> void:
-	var offset := (position - _stick_center).limit_length(radius)
+func _update_output(pointer_position: Vector2) -> void:
+	var offset := (pointer_position - _stick_center).limit_length(radius)
 	var distance := offset.length()
 	var deadzone := radius * deadzone_ratio
 	if distance <= deadzone:
@@ -52,9 +52,9 @@ func _update_output(position: Vector2) -> void:
 	queue_redraw()
 
 
-func _set_stick_center(position: Vector2) -> void:
+func _set_stick_center(pointer_position: Vector2) -> void:
 	var margin := minf(size.x, size.y) * 0.4
-	_stick_center = position.clamp(Vector2.ONE * margin, size - Vector2.ONE * margin)
+	_stick_center = pointer_position.clamp(Vector2.ONE * margin, size - Vector2.ONE * margin)
 	queue_redraw()
 
 

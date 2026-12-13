@@ -11,6 +11,8 @@ extends Resource
 @export_range(0.04, 0.4, 0.01) var hotspot_radius := 0.18
 @export var required_item_tags: PackedStringArray = []
 @export var required_item_name := "First aid item"
+@export_range(0.0, 1.0, 0.01) var required_pressure := 0.88
+@export_range(1.0, 4.0, 0.25) var required_wraps := 2.0
 
 
 func accepts_item(item: ItemData) -> bool:

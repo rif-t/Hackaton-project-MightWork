@@ -15,31 +15,24 @@ const TREATMENT_TIME_BONUS := 30.0
 @onready var victory_message: Label = $VictoryOverlay/VictoryCard/VictoryContent/VictoryMessage
 @onready var backdrop: ColorRect = $Backdrop
 @onready var title_label: Label = $Backdrop/Dialog/DialogContent/Header/Title
-@onready var workspace: SplitContainer = $Backdrop/Dialog/DialogContent/Workspace
 @onready var minigame_overlay: ColorRect = $Backdrop/MinigameOverlay
-@onready var minigame_card: PanelContainer = $Backdrop/MinigameOverlay/MinigameCard
-@onready var minigame_injury: Label = $Backdrop/MinigameOverlay/MinigameCard/MinigameContent/MinigameInjury
-@onready var minigame_item_icon: TextureRect = $Backdrop/MinigameOverlay/MinigameCard/MinigameContent/ProcedureIconCenter/ProcedureItemIcon
-@onready var minigame_details: Label = $Backdrop/MinigameOverlay/MinigameCard/MinigameContent/MinigameDetails
-@onready var minigame_start_button: Button = $Backdrop/MinigameOverlay/MinigameCard/MinigameContent/MinigameStartButton
-@onready var minigame_back_button: Button = $Backdrop/MinigameOverlay/MinigameCard/MinigameContent/MinigameBackButton
-@onready var analysis_panel: PanelContainer = $Backdrop/Dialog/DialogContent/Workspace/AnalysisPanel
-@onready var injury_title: Label = $Backdrop/Dialog/DialogContent/Workspace/AnalysisPanel/AnalysisContent/InjuryTitle
-@onready var body_zone: Label = $Backdrop/Dialog/DialogContent/Workspace/AnalysisPanel/AnalysisContent/BodyZone
-@onready var analysis_details: Label = $Backdrop/Dialog/DialogContent/Workspace/AnalysisPanel/AnalysisContent/Details
-@onready var feedback_label: Label = $Backdrop/Dialog/DialogContent/Workspace/AnalysisPanel/AnalysisContent/Feedback
-@onready var supplies_title: Label = $Backdrop/Dialog/DialogContent/Workspace/AnalysisPanel/AnalysisContent/SuppliesTitle
-@onready var supplies_scroll: ScrollContainer = $Backdrop/Dialog/DialogContent/Workspace/AnalysisPanel/AnalysisContent/SuppliesScroll
-@onready var supplies_list: VBoxContainer = $Backdrop/Dialog/DialogContent/Workspace/AnalysisPanel/AnalysisContent/SuppliesScroll/SuppliesList
-@onready var cancel_treatment_button: Button = $Backdrop/Dialog/DialogContent/Workspace/AnalysisPanel/AnalysisContent/CancelTreatmentButton
+@onready var bandage_minigame: BandageMinigame = $Backdrop/MinigameOverlay/BandageMinigame
+@onready var analysis_panel: PanelContainer = $Backdrop/AnalysisPanel
+@onready var injury_title: Label = $Backdrop/AnalysisPanel/AnalysisContent/InjuryTitle
+@onready var body_zone: Label = $Backdrop/AnalysisPanel/AnalysisContent/BodyZone
+@onready var analysis_details: Label = $Backdrop/AnalysisPanel/AnalysisContent/Details
+@onready var feedback_label: Label = $Backdrop/AnalysisPanel/AnalysisContent/Feedback
+@onready var supplies_title: Label = $Backdrop/AnalysisPanel/AnalysisContent/SuppliesTitle
+@onready var supplies_scroll: ScrollContainer = $Backdrop/AnalysisPanel/AnalysisContent/SuppliesScroll
+@onready var supplies_list: VBoxContainer = $Backdrop/AnalysisPanel/AnalysisContent/SuppliesScroll/SuppliesList
 @onready var body_view: PatientBodyView = $Backdrop/Dialog/DialogContent/Workspace/BodyStage/BodyStageContent/BodyView
+@onready var body_hint: Label = $Backdrop/Dialog/DialogContent/Workspace/BodyStage/BodyStageContent/BodyHint
 
 var modal_open := false
 var _patient: Casualty
 var _inventory: Inventory
 var _selected_item: ItemData
 var _selected_injury_index := -1
-var _minigame_started := false
 var _tracked_patients: Array[Casualty] = []
 var _game_finished := false
 
@@ -53,18 +46,13 @@ func _ready() -> void:
 	RescueClock.ensure_started()
 	RescueClock.changed.connect(_on_rescue_clock_changed)
 	RescueClock.game_won.connect(_finish_game_successfully)
-	workspace.resized.connect(_update_workspace_layout)
-	_update_workspace_layout()
 	body_view.scan_completed.connect(_on_scan_completed)
 	body_view.injury_selected.connect(_on_injury_selected)
-	body_view.injury_targeted.connect(_on_injury_targeted)
-	body_view.invalid_target_selected.connect(_on_invalid_target_selected)
+	bandage_minigame.finished.connect(_on_bandage_finished)
+	bandage_minigame.cancel_requested.connect(_cancel_bandage_minigame)
 	$Backdrop/Dialog/DialogContent/Header/CloseButton.pressed.connect(close_dialog)
-	cancel_treatment_button.pressed.connect(_cancel_selected_item)
-	minigame_start_button.pressed.connect(_start_bleeding_minigame)
-	minigame_back_button.pressed.connect(_cancel_minigame_start)
-	resized.connect(_update_minigame_layout)
-	_update_minigame_layout()
+	resized.connect(_update_analysis_layout)
+	_update_analysis_layout()
 	_on_rescue_clock_changed()
 
 
@@ -76,24 +64,27 @@ func setup(source: Inventory) -> void:
 
 func open_examination(patient: Casualty) -> void:
 	_patient = patient
+	modal_open = true
+	tasks_panel.hide()
+	rescue_timer.hide()
 	RescueClock.register_patient(patient.display_name, patient.injuries.size())
 	_track_patient(patient)
 	title_label.text = "Огляд: " + patient.display_name
 	_selected_item = null
 	_selected_injury_index = -1
-	_minigame_started = false
+	analysis_panel.hide()
 	minigame_overlay.hide()
 	body_view.reset_view()
-	body_view.configure(patient.body_texture, patient.injuries, patient.get_discovered_flags(), patient.get_treated_flags())
+	body_view.configure(patient.get_analysis_texture(), patient.injuries, patient.get_discovered_flags(), patient.get_treated_flags())
 	body_view.show()
+	body_hint.text = "Утримуйте ділянку для аналізу · перетягуйте модель для огляду"
 	injury_title.text = "Первинний огляд"
 	body_zone.text = "Оберіть ділянку"
 	analysis_details.text = "Утримуйте ділянку тіла для огляду."
 	feedback_label.text = ""
-	analysis_panel.show()
 	_refresh_supply_choices()
 	backdrop.show()
-	modal_open = true
+	_update_analysis_layout()
 	for index in range(patient.injuries.size()):
 		if patient.is_injury_discovered(index):
 			_reveal_rescue_timer()
@@ -102,14 +93,16 @@ func open_examination(patient: Casualty) -> void:
 
 
 func close_dialog() -> void:
-	body_view.set_treatment_mode(false)
+	bandage_minigame.cancel()
 	minigame_overlay.hide()
 	backdrop.hide()
 	modal_open = false
 	_patient = null
 	_selected_item = null
 	_selected_injury_index = -1
-	_minigame_started = false
+	analysis_panel.hide()
+	_refresh_tasks()
+	_on_rescue_clock_changed()
 
 
 func show_treatment_result(patient: Casualty, injury_index: int, succeeded: bool, message: String) -> void:
@@ -117,7 +110,9 @@ func show_treatment_result(patient: Casualty, injury_index: int, succeeded: bool
 		return
 	if succeeded:
 		RescueClock.record_successful_treatment(injury_index, TREATMENT_TIME_BONUS)
+		body_view.configure(patient.get_analysis_texture(), patient.injuries, patient.get_discovered_flags(), patient.get_treated_flags())
 		_show_injury_details(injury_index)
+	analysis_panel.show()
 	feedback_label.add_theme_color_override("font_color", Color("a4aa8b") if succeeded else Color("bd8776"))
 	feedback_label.text = message
 
@@ -126,12 +121,14 @@ func _on_scan_completed(injury_index: int) -> void:
 	if not is_instance_valid(_patient):
 		return
 	if injury_index < 0 or _patient.get_injury(injury_index) == null:
+		body_hint.text = "Тут нічого помітного. Перевірте іншу ділянку."
 		feedback_label.add_theme_color_override("font_color", Color("bd8776"))
 		feedback_label.text = "Тут нічого помітного. Перевірте іншу ділянку."
 		return
 	_patient.discover_injury(injury_index)
 	_reveal_rescue_timer()
-	body_view.configure(_patient.body_texture, _patient.injuries, _patient.get_discovered_flags(), _patient.get_treated_flags())
+	body_view.configure(_patient.get_analysis_texture(), _patient.injuries, _patient.get_discovered_flags(), _patient.get_treated_flags())
+	body_hint.text = "Ушкодження знайдено. Перетягніть модель, щоб оглянути її."
 	_show_injury_details(injury_index)
 
 
@@ -139,24 +136,6 @@ func _on_injury_selected(index: int) -> void:
 	if not is_instance_valid(_patient):
 		return
 	_show_injury_details(index)
-
-
-func _on_injury_targeted(index: int) -> void:
-	if not is_instance_valid(_patient) or _selected_item == null:
-		return
-	if not _minigame_started:
-		return
-	if index != _selected_injury_index or not _patient.is_injury_discovered(index) or _patient.is_injury_treated(index):
-		feedback_label.add_theme_color_override("font_color", Color("bd8776"))
-		feedback_label.text = "Торкніться вибраної позначки ушкодження."
-		return
-	treatment_requested.emit(_patient, index, _selected_item)
-
-
-func _on_invalid_target_selected() -> void:
-	if _selected_item != null:
-		feedback_label.add_theme_color_override("font_color", Color("bd8776"))
-		feedback_label.text = "Торкніться позначеного ушкодження або скасуйте вибір предмета."
 
 
 func _show_injury_details(index: int) -> void:
@@ -167,9 +146,8 @@ func _show_injury_details(index: int) -> void:
 		return
 	_selected_injury_index = index
 	_selected_item = null
-	_minigame_started = false
 	body_view.set_selected_injury(index)
-	body_view.set_treatment_mode(false)
+	body_hint.text = "Знахідка: %s · перетягніть, щоб дослідити модель далі" % injury.title
 	if _patient.is_injury_treated(index):
 		injury_title.text = injury.title
 		body_zone.text = injury.body_zone_label
@@ -181,12 +159,18 @@ func _show_injury_details(index: int) -> void:
 		body_zone.text = injury.body_zone_label
 		analysis_details.text = injury.description
 		feedback_label.add_theme_color_override("font_color", Color("b6ab87"))
-		feedback_label.text = "Оберіть предмет, щоб підготувати процедуру."
+		feedback_label.text = "Оберіть предмет для зупинки кровотечі."
+	analysis_panel.show()
 	_refresh_supply_choices()
 
 
 func _select_item(item: ItemData) -> void:
-	if not is_instance_valid(_patient) or _selected_injury_index < 0 or _patient.is_injury_treated(_selected_injury_index):
+	if (
+		not is_instance_valid(_patient)
+		or _selected_injury_index < 0
+		or not _patient.is_injury_discovered(_selected_injury_index)
+		or _patient.is_injury_treated(_selected_injury_index)
+	):
 		return
 	if _inventory == null or not _inventory.items.has(item):
 		feedback_label.text = "Цей предмет більше недоступний."
@@ -195,82 +179,85 @@ func _select_item(item: ItemData) -> void:
 	var injury := _patient.get_injury(_selected_injury_index)
 	if injury == null or not injury.accepts_item(item):
 		_selected_item = null
-		_minigame_started = false
-		body_view.set_treatment_mode(false)
 		feedback_label.add_theme_color_override("font_color", Color("bd8776"))
 		feedback_label.text = "Цей предмет не підходить. Оберіть інший."
 		_refresh_supply_choices()
 		return
 	_selected_item = item
-	_minigame_started = false
-	body_view.set_treatment_mode(false)
-	feedback_label.add_theme_color_override("font_color", Color("b6ab87"))
-	feedback_label.text = "Підготовлено: %s" % item.display_name
-	minigame_injury.text = "%s · %s" % [injury.body_zone_label, injury.title]
-	minigame_item_icon.texture = item.icon
-	minigame_details.text = "%s готовий. Почніть процедуру, щоб перейти до етапу зупинки кровотечі." % item.display_name
-	minigame_start_button.text = "Почати процедуру"
-	minigame_back_button.text = "Назад до огляду"
+	bandage_minigame.begin(item, injury)
+	analysis_panel.hide()
 	minigame_overlay.show()
 	_refresh_supply_choices()
 
 
-func _start_bleeding_minigame() -> void:
-	if not is_instance_valid(_patient) or _selected_item == null or _selected_injury_index < 0:
+func _cancel_bandage_minigame() -> void:
+	bandage_minigame.cancel()
+	minigame_overlay.hide()
+	_selected_item = null
+	analysis_panel.show()
+	feedback_label.add_theme_color_override("font_color", Color("b6ab87"))
+	feedback_label.text = "Спробу скасовано. Предмет залишився у спорядженні."
+	_refresh_supply_choices()
+
+
+func _on_bandage_finished(succeeded: bool) -> void:
+	var patient := _patient
+	var injury_index := _selected_injury_index
+	var item := _selected_item
+	var failure_reason := bandage_minigame.failure_reason
+	if not is_instance_valid(patient) or item == null:
 		return
-	_minigame_started = true
+	_selected_item = null
+	bandage_minigame.cancel()
 	minigame_overlay.hide()
-	body_view.set_treatment_mode(true)
+	analysis_panel.show()
+	if succeeded:
+		treatment_requested.emit(patient, injury_index, item)
+		return
+	if _inventory != null:
+		_inventory.consume_item(item)
 	feedback_label.add_theme_color_override("font_color", Color("bd8776"))
-	feedback_label.text = "Зупинка кровотечі розпочалася. Торкніться вибраної позначки."
-
-
-func _cancel_minigame_start() -> void:
-	minigame_overlay.hide()
-	_selected_item = null
-	_minigame_started = false
-	body_view.set_treatment_mode(false)
-	feedback_label.text = "Предмет залишився у спорядженні."
 	_refresh_supply_choices()
-
-
-func _cancel_selected_item() -> void:
-	_selected_item = null
-	_minigame_started = false
-	minigame_overlay.hide()
-	body_view.set_treatment_mode(false)
-	feedback_label.text = "Вибір предмета скасовано."
-	_refresh_supply_choices()
+	feedback_label.text = "Бинт закінчився: бракувало %s. Кровотечу не зупинено." % failure_reason
 
 
 func _refresh_supply_choices() -> void:
 	for child in supplies_list.get_children():
 		child.queue_free()
-	var can_treat := is_instance_valid(_patient) and _selected_injury_index >= 0 and not _patient.is_injury_treated(_selected_injury_index)
-	supplies_title.visible = can_treat
-	supplies_scroll.visible = can_treat
-	cancel_treatment_button.visible = can_treat and _selected_item != null
-	if not can_treat or _inventory == null:
+	var can_treat := (
+		is_instance_valid(_patient)
+		and _selected_injury_index >= 0
+		and _patient.is_injury_discovered(_selected_injury_index)
+		and not _patient.is_injury_treated(_selected_injury_index)
+	)
+	var injury: PatientInjury = _patient.get_injury(_selected_injury_index) if can_treat else null
+	supplies_title.visible = false
+	supplies_scroll.visible = false
+	if not can_treat or injury == null or _inventory == null:
 		return
 	if _selected_item != null and not _inventory.items.has(_selected_item):
 		_selected_item = null
-		_minigame_started = false
 		minigame_overlay.hide()
-		body_view.set_treatment_mode(false)
-		cancel_treatment_button.hide()
+		analysis_panel.show()
+	var compatible_items: Array[ItemData] = []
 	for item in _inventory.items:
-		if item == null:
-			continue
+		if item != null and injury.accepts_item(item):
+			compatible_items.append(item)
+	if compatible_items.is_empty():
+		feedback_label.text = "Потрібен предмет: %s. Знайдіть його й поверніться до постраждалого." % injury.required_item_name
+		return
+	supplies_title.text = "Оберіть предмет"
+	supplies_title.visible = true
+	supplies_scroll.visible = true
+	for item in compatible_items:
 		var item_button := Button.new()
 		item_button.custom_minimum_size = Vector2(0.0, 52.0)
 		item_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		item_button.text = ("✓ " if item == _selected_item else "") + item.display_name
+		item_button.text = item.display_name
 		item_button.tooltip_text = item.display_name
-		_style_supply_button(item_button, item == _selected_item)
+		_style_supply_button(item_button, false)
 		item_button.pressed.connect(_select_item.bind(item))
 		supplies_list.add_child(item_button)
-	if _inventory.items.is_empty():
-		feedback_label.text = "Спорядження немає. Знайдіть предмети й поверніться до огляду."
 
 
 func _style_supply_button(button: Button, selected: bool) -> void:
@@ -291,27 +278,16 @@ func _style_supply_button(button: Button, selected: bool) -> void:
 		button.add_theme_stylebox_override(state, style)
 
 
-func _update_workspace_layout() -> void:
-	var viewport_size := get_viewport_rect().size
-	var stacked := viewport_size.x < viewport_size.y or workspace.size.x < 700.0
-	workspace.vertical = stacked
-	workspace.split_offsets = PackedInt32Array([-70 if stacked else 120])
-
-
-func _update_minigame_layout() -> void:
-	var viewport_size := get_viewport_rect().size
-	var portrait := viewport_size.x < viewport_size.y
-	var card_width := minf(viewport_size.x * (0.92 if portrait else 0.74), viewport_size.x - 24.0)
-	var target_height := 480.0 if portrait else clampf(viewport_size.y * 0.78, 380.0, 420.0)
-	var card_height := minf(target_height, viewport_size.y - 24.0)
-	minigame_card.anchor_left = 0.5
-	minigame_card.anchor_right = 0.5
-	minigame_card.anchor_top = 0.5
-	minigame_card.anchor_bottom = 0.5
-	minigame_card.offset_left = -card_width / 2.0
-	minigame_card.offset_right = card_width / 2.0
-	minigame_card.offset_top = -card_height / 2.0
-	minigame_card.offset_bottom = card_height / 2.0
+func _update_analysis_layout() -> void:
+	var panel_width := minf(maxf(0.0, size.x - 32.0), 620.0)
+	analysis_panel.anchor_left = 0.5
+	analysis_panel.anchor_right = 0.5
+	analysis_panel.anchor_top = 1.0
+	analysis_panel.anchor_bottom = 1.0
+	analysis_panel.offset_left = -panel_width * 0.5
+	analysis_panel.offset_right = panel_width * 0.5
+	analysis_panel.offset_top = -232.0
+	analysis_panel.offset_bottom = -16.0
 
 
 func _on_inventory_changed() -> void:
@@ -320,11 +296,11 @@ func _on_inventory_changed() -> void:
 
 func _reveal_rescue_timer() -> void:
 	RescueClock.reveal_timer()
-	rescue_timer.show()
+	rescue_timer.visible = not modal_open
 
 
 func _on_rescue_clock_changed() -> void:
-	rescue_timer.visible = RescueClock.timer_revealed
+	rescue_timer.visible = RescueClock.timer_revealed and not modal_open
 	_update_rescue_timer()
 
 
@@ -381,4 +357,4 @@ func _refresh_tasks() -> void:
 				task.text = "□ %s — %s\n%s" % [patient.display_name, injury.body_zone_label, injury.description]
 			tasks_list.add_child(task)
 			task_count += 1
-	tasks_panel.visible = task_count > 0
+	tasks_panel.visible = task_count > 0 and not modal_open

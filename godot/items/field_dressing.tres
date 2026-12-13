@@ -9,3 +9,5 @@ id = &"field_dressing"
 display_name = "Перев'язувальний пакет"
 icon = ExtResource("2_icon")
 tags = PackedStringArray("bandage")
+bandage_length = 18.0
+pressure_color = Color(0.788235, 0.607843, 0.396078, 1)
