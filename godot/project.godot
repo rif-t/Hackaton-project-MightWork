@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Hackaton-project"
-run/main_scene="uid://cx5grlhnriksr"
+run/main_scene="uid://bh5n0dkhadhyp"
 config/features=PackedStringArray("4.8", "Forward Plus")
 run/max_fps=60
 config/icon="res://icon.svg"

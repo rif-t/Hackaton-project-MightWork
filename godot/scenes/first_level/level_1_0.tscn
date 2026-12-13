@@ -245,3 +245,7 @@ item = ExtResource("7_field_dressing")
 [node name="ScarfPickup" parent="." unique_id=216732304 instance=ExtResource("4_item_pickup")]
 position = Vector2(-220, 70)
 item = ExtResource("8_scarf")
+
+[node name="OST Player" type="AudioStreamPlayer" parent="." unique_id=2041224848]
+stream = ExtResource("10_6vtcx")
+script = ExtResource("10_esliw")

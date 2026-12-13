@@ -142,7 +142,7 @@ func _gui_input(event: InputEvent) -> void:
 		_move_pointer(event.position, event.relative)
 		accept_event()
 	elif event is InputEventScreenTouch:
-		var position := make_canvas_position_local(event.position)
+		var position : Vector2 = event.position
 		if event.pressed:
 			_begin_touch(event.index, position)
 		else:

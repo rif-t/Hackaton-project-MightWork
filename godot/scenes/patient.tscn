@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://b7cfjqjcv2mpx" path="res://scripts/patient_injury.gd" id="3_injury_type"]
 [ext_resource type="Resource" uid="uid://b2owmreja72gj" path="res://injuries/nikita_wound.tres" id="4_wound"]
 [ext_resource type="Script" uid="uid://dslk1wgi4mbq8" path="res://scripts/patient_hotspot_preview.gd" id="5_hotspot_preview"]
-[ext_resource type="Texture2D" path="res://assets/Bodys/Nikita_bigger.png" id="6_analysis_texture"]
+[ext_resource type="Texture2D" uid="uid://brmyb0ay3hjde" path="res://assets/Bodys/Nikita_bigger.png" id="6_analysis_texture"]
 
 [sub_resource type="CircleShape2D" id="CasualtyShape"]
 radius = 14.0
@@ -25,8 +25,6 @@ scale = Vector2(2, 2)
 texture = ExtResource("2_nikita")
 
 [node name="HotspotPreview" type="Node2D" parent="Sprite2D" unique_id=957882604]
-position = Vector2(0, 0)
-scale = Vector2(1, 1)
 script = ExtResource("5_hotspot_preview")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2126740917]

@@ -1,6 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://d1670whp6yfby"]
+[gd_scene format=3 uid="uid://d1670whp6yfby"]
 
-[ext_resource type="Script" path="res://scripts/item_pickup.gd" id="1"]
+[ext_resource type="Script" uid="uid://xg00o25in4y" path="res://scripts/item_pickup.gd" id="1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D"]
 radius = 18.0

@@ -19,6 +19,7 @@ var _started := false
 var _ambulance_arrived := false
 var _treated_injury_ids: Array[String] = []
 
+var started_that := false
 
 func _process(delta: float) -> void:
 	if not _started or game_finished or _ambulance_arrived:
@@ -67,6 +68,9 @@ func abandon_mission() -> void:
 
 func reveal_timer() -> void:
 	timer_revealed = true
+	if !started_that:
+		start_that.emit()
+		started_that = true
 	changed.emit()
 
 
