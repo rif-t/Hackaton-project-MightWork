@@ -6,5 +6,6 @@ Thumbs.db
 Desktop.ini
 *.log
 *.exe
+.ffmpeg-temp/
 bin/
 /godot/build/

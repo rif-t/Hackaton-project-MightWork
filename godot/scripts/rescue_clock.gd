@@ -18,6 +18,8 @@ var rescue_time_remaining := DEFAULT_RESCUE_TIME
 var ambulance_time_remaining := DEFAULT_AMBULANCE_ARRIVAL_TIME
 var timer_revealed := false
 var game_finished := false
+var body_analyzed := false
+var ending_video_path := ""
 var patient_name := "Постраждалий"
 var injury_total := 0
 var treated_injury_count := 0
@@ -34,10 +36,16 @@ func _process(delta: float) -> void:
 	rescue_time_remaining = maxf(0.0, rescue_time_remaining - delta)
 	ambulance_time_remaining = maxf(0.0, ambulance_time_remaining - delta)
 	changed.emit()
-	if rescue_time_remaining > ambulance_time_remaining:
+	if rescue_time_remaining <= 0.0:
+		game_finished = true
+		_ambulance_arrived = true
+		ending_video_path = "res://assets/locations/location1/cut-scene/%s.ogv" % ("bad-ending" if body_analyzed else "AFK")
+		game_lost.emit()
+	elif rescue_time_remaining > ambulance_time_remaining:
 		game_finished = true
 		_ambulance_arrived = true
 		saved_time_remaining = rescue_time_remaining
+		ending_video_path = "res://assets/locations/location1/cut-scene/good-ending.ogv"
 		game_won.emit()
 	elif ambulance_time_remaining == 0.0:
 		_ambulance_arrived = true
@@ -50,6 +58,8 @@ func start_new_run(level_path: String = "") -> void:
 	ambulance_time_remaining = timings.get("ambulance_time", DEFAULT_AMBULANCE_ARRIVAL_TIME)
 	timer_revealed = false
 	game_finished = false
+	body_analyzed = false
+	ending_video_path = ""
 	patient_name = "Постраждалий"
 	injury_total = 0
 	treated_injury_count = 0
@@ -72,8 +82,12 @@ func abandon_mission() -> void:
 	game_finished = true
 	_started = false
 	_ambulance_arrived = true
-	game_lost.emit()
+	ending_video_path = "res://assets/locations/location1/cut-scene/leave.ogv"
 	changed.emit()
+
+
+func record_body_analysis() -> void:
+	body_analyzed = true
 
 
 func reveal_timer() -> void:
