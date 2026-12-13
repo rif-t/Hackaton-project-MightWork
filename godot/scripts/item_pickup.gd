@@ -4,13 +4,14 @@ extends Area2D
 @export var item: ItemData
 @export var pickup_texture: Texture2D
 @export var collected_texture: Texture2D
+@export var collected_sprite_scale := Vector2.ONE
 
 
 func _ready() -> void:
 	var inventory := get_node("/root/SessionInventory") as Inventory
 	if inventory.was_pickup_collected(get_pickup_id()):
 		if collected_texture != null:
-			$Sprite2D.texture = collected_texture
+			_show_collected_sprite()
 			monitoring = false
 			monitorable = false
 			$CollisionShape2D.set_deferred("disabled", true)
@@ -24,12 +25,17 @@ func _ready() -> void:
 
 func collect() -> void:
 	if collected_texture != null:
-		$Sprite2D.texture = collected_texture
+		_show_collected_sprite()
 		monitoring = false
 		monitorable = false
 		$CollisionShape2D.set_deferred("disabled", true)
 	else:
 		queue_free()
+
+
+func _show_collected_sprite() -> void:
+	$Sprite2D.texture = collected_texture
+	$Sprite2D.scale = collected_sprite_scale
 
 
 func get_pickup_id() -> String:

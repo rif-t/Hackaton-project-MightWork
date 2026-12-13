@@ -241,6 +241,7 @@ item = ExtResource("5_sample_item")
 
 [node name="Nikita" parent="." unique_id=798860342 instance=ExtResource("6_patient")]
 position = Vector2(180, 0)
+scale = Vector2(1.1, 1.1)
 
 [node name="FieldDressingPickup" parent="." unique_id=1143139351 instance=ExtResource("4_item_pickup")]
 position = Vector2(-220, 150)

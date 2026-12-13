@@ -34,6 +34,9 @@ size = Vector2(100, 110)
 [sub_resource type="RectangleShape2D" id="WestRubble"]
 size = Vector2(120, 180)
 
+[sub_resource type="RectangleShape2D" id="MannequinCollisionShape"]
+size = Vector2(38, 112)
+
 [node name="Room2" type="Node2D" unique_id=897440262]
 metadata/camera_bounds = Rect2i(-396, -223, 792, 446)
 
@@ -126,9 +129,18 @@ position = Vector2(-45, 20)
 item = ExtResource("5_scarf")
 pickup_texture = ExtResource("6_mannequin_scarf")
 collected_texture = ExtResource("7_mannequin")
+collected_sprite_scale = Vector2(1, 1)
 
 [node name="Sprite2D" parent="MannequinPickup" index="0"]
-scale = Vector2(1.3, 1.3)
+scale = Vector2(2, 2)
+
+[node name="MannequinCollision" type="StaticBody2D" parent="."]
+position = Vector2(-45, 20)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MannequinCollision"]
+shape = SubResource("MannequinCollisionShape")
 
 [node name="Player" parent="." unique_id=1019625753 instance=ExtResource("1_player")]
 position = Vector2(144, -11)

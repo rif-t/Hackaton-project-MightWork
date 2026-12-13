@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://items/boot.tres" id="5_boot"]
 [ext_resource type="Resource" path="res://items/bandage.tres" id="6_bandage"]
 [ext_resource type="Resource" path="res://items/scarf.tres" id="7_scarf"]
+[ext_resource type="Resource" path="res://items/cake.tres" id="8_cake"]
 [ext_resource type="PackedScene" path="res://scenes/market_props/шкаф.tscn" id="prop_10"]
 [ext_resource type="PackedScene" path="res://scenes/market_props/картина.tscn" id="prop_11"]
 [ext_resource type="PackedScene" path="res://scenes/market_props/прямокутнийстіл.tscn" id="prop_12"]
@@ -167,3 +168,7 @@ item = ExtResource("5_boot")
 [node name="BandagePickup" parent="." unique_id=1117608796 instance=ExtResource("4_item_pickup")]
 position = Vector2(120, 80)
 item = ExtResource("6_bandage")
+
+[node name="CakePickup" parent="." instance=ExtResource("4_item_pickup")]
+position = Vector2(255, 25)
+item = ExtResource("8_cake")

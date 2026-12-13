@@ -106,10 +106,10 @@ func _refresh_items() -> void:
 		row_panel.add_theme_stylebox_override("panel", row_style)
 		items_list.add_child(row_panel)
 		var row := HBoxContainer.new()
-		row.custom_minimum_size.y = 72
+		row.custom_minimum_size.y = 132
 		row_panel.add_child(row)
 		var icon := TextureRect.new()
-		icon.custom_minimum_size = Vector2(68, 68)
+		icon.custom_minimum_size = Vector2(128, 128)
 		icon.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.texture = item.icon
