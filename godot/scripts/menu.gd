@@ -1,11 +1,10 @@
 extends Node2D
 
+@onready var at_the_beginning: ColorRect = $"At The Beginning"
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
+	await get_tree().create_timer(0.25).timeout
+	var tween = get_tree().create_tween()
+	tween.tween_property(at_the_beginning, "color", Color(0, 0, 0, 0), 1.25).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_EXPO)
+	await tween.finished
+	at_the_beginning.visible = false

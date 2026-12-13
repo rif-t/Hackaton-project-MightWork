@@ -1,0 +1,31 @@
+[gd_resource type="Theme" format=3 uid="uid://cmeq2ip6wgrwm"]
+
+[ext_resource type="Texture2D" uid="uid://cjvm8j7clif3s" path="res://assets/Joystick/joystick_FG.png" id="1_o4024"]
+[ext_resource type="Texture2D" uid="uid://b600qhyiefxe2" path="res://assets/Joystick/joystick_BG.png" id="1_u44dx"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o4024"]
+texture = ExtResource("1_u44dx")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u44dx"]
+texture = ExtResource("1_o4024")
+expand_margin_left = 75.0
+expand_margin_top = 75.0
+expand_margin_right = 75.0
+expand_margin_bottom = 75.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qlg0r"]
+texture = ExtResource("1_u44dx")
+modulate_color = Color(0.5705783, 0.57057834, 0.57057834, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tuyoq"]
+texture = ExtResource("1_o4024")
+expand_margin_left = 100.0
+expand_margin_top = 100.0
+expand_margin_right = 100.0
+expand_margin_bottom = 100.0
+
+[resource]
+VirtualJoystick/styles/normal_joystick = SubResource("StyleBoxTexture_o4024")
+VirtualJoystick/styles/normal_tip = SubResource("StyleBoxTexture_u44dx")
+VirtualJoystick/styles/pressed_joystick = SubResource("StyleBoxTexture_qlg0r")
+VirtualJoystick/styles/pressed_tip = SubResource("StyleBoxTexture_tuyoq")

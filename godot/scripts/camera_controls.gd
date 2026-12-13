@@ -5,6 +5,13 @@ var last_touch_pos := Vector2.ZERO
 
 @export var sensivity : float = 2
 @export_range(0, 1) var sensivity_pers : float = 0.5
+@export var zoom_pers : Vector2 = Vector2(1, 1)
+
+func _ready() -> void:
+	zoom = Vector2(3, 3)
+	await get_tree().create_timer(1).timeout
+	var tween = get_tree().create_tween()
+	tween.tween_property(self, "zoom", zoom_pers, 1).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_EXPO)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
