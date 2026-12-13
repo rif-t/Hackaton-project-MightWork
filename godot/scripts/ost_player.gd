@@ -18,3 +18,9 @@ func switch_play(index: int):
 	play()
 	var tween1 = get_tree().create_tween()
 	tween1.tween_property(self, "volume_linear", 1, 0.2)
+
+func switch_off():
+	var tween = get_tree().create_tween()
+	tween.tween_property(self, "volume_linear", 0, 0.2)
+	await tween.finished
+	stop()

@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://deekvlwf4sd4k"]
 
-[ext_resource type="Script" uid="uid://w03q5k3an4yv" path="res://scripts/level_1_0.gd" id="1_8itls"]
 [ext_resource type="PackedScene" uid="uid://d3imk8pgdw8ng" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" uid="uid://ojuifico64ly" path="res://scenes/door.tscn" id="2_door"]
 [ext_resource type="PackedScene" uid="uid://d1670whp6yfby" path="res://scenes/item_pickup.tscn" id="4_item_pickup"]
@@ -9,8 +8,6 @@
 [ext_resource type="Resource" uid="uid://dpja088gul36x" path="res://items/field_dressing.tres" id="7_field_dressing"]
 [ext_resource type="Resource" path="res://items/scarf.tres" id="8_scarf"]
 [ext_resource type="Texture2D" uid="uid://cvsx4rrs3olu7" path="res://assets/locations/location1/ТРЦшарнижній.png" id="9_location"]
-[ext_resource type="AudioStream" uid="uid://b6j4njxp4e1rv" path="res://assets/OST/Handle the point.mp3" id="10_6vtcx"]
-[ext_resource type="Script" uid="uid://dk3soj6uy165a" path="res://scripts/ost_player.gd" id="10_esliw"]
 [ext_resource type="PackedScene" uid="uid://b0cljlipct7o" path="res://scenes/first_level/level_1_3.tscn" id="10_top_room"]
 [ext_resource type="PackedScene" path="res://scenes/game_over.tscn" id="11_game_over"]
 [ext_resource type="Texture2D" uid="uid://fm4j1jbdqg0c" path="res://assets/locations/location1/ТРЦшарверхній.png" id="12_foreground"]
@@ -53,7 +50,6 @@ size = Vector2(220, 190)
 size = Vector2(121, 150)
 
 [node name="Level10" type="Node2D" unique_id=1414782976]
-script = ExtResource("1_8itls")
 metadata/camera_bounds = Rect2i(-672, -378, 1344, 756)
 
 [node name="Floor" type="Polygon2D" parent="." unique_id=1025335221]
@@ -249,7 +245,3 @@ item = ExtResource("7_field_dressing")
 [node name="ScarfPickup" parent="." unique_id=216732304 instance=ExtResource("4_item_pickup")]
 position = Vector2(-220, 70)
 item = ExtResource("8_scarf")
-
-[node name="OST Player" type="AudioStreamPlayer" parent="." unique_id=2041224848]
-stream = ExtResource("10_6vtcx")
-script = ExtResource("10_esliw")

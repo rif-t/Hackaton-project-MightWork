@@ -7,7 +7,6 @@ signal start_that
 
 const DEFAULT_RESCUE_TIME := 45.0
 const DEFAULT_AMBULANCE_ARRIVAL_TIME := 60.0
-# Key each run by its entry scene; room transitions keep using the same clock.
 const LEVEL_TIMINGS := {
 	"res://scenes/first_level/level_1_0.tscn": {
 		"rescue_time": 45.0,
@@ -45,6 +44,7 @@ func _process(delta: float) -> void:
 
 
 func start_new_run(level_path: String = "") -> void:
+	OstPlayer.play()
 	var timings: Dictionary = LEVEL_TIMINGS.get(level_path, {})
 	rescue_time_remaining = timings.get("rescue_time", DEFAULT_RESCUE_TIME)
 	ambulance_time_remaining = timings.get("ambulance_time", DEFAULT_AMBULANCE_ARRIVAL_TIME)
@@ -79,7 +79,7 @@ func abandon_mission() -> void:
 func reveal_timer() -> void:
 	timer_revealed = true
 	if !started_that:
-		start_that.emit()
+		OstPlayer.switch_play(1)
 		started_that = true
 	changed.emit()
 
@@ -90,6 +90,7 @@ func register_patient(new_patient_name: String, total_injuries: int) -> void:
 
 
 func record_successful_treatment(injury_index: int, seconds: float) -> void:
+	OstPlayer.switch_off()
 	var injury_id := "%s:%d" % [patient_name, injury_index]
 	if _ambulance_arrived or rescue_time_remaining <= 0.0 or _treated_injury_ids.has(injury_id):
 		return
