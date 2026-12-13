@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ckdn5lyugxuf8"
-path="res://.godot/imported/ТРЦорг1.png-de1dff5e78d94ef03834a5c1c27017ca.ctex"
+uid="uid://ua5v1c3nk5mx"
+path="res://.godot/imported/Кімната2.jpg-da424ff43d6a0b11ea3539aeebf9ecfd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/locations/location1/ТРЦорг1.png"
-dest_files=["res://.godot/imported/ТРЦорг1.png-de1dff5e78d94ef03834a5c1c27017ca.ctex"]
+source_file="res://assets/locations/location1/Кімната2.jpg"
+dest_files=["res://.godot/imported/Кімната2.jpg-da424ff43d6a0b11ea3539aeebf9ecfd.ctex"]
 
 [params]
 

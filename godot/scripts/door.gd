@@ -1,6 +1,11 @@
 extends Area2D
 
 @export var destination_scene: PackedScene
+@export_file("*.tscn") var destination_scene_path := ""
+@export var destination_spawn_position := Vector2.ZERO
+@export var ends_mission := false
+
+var _transition_started := false
 
 
 func _ready() -> void:
@@ -8,5 +13,10 @@ func _ready() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player") and destination_scene:
-		get_tree().call_deferred("change_scene_to_packed", destination_scene)
+	if not body.is_in_group("player") or _transition_started:
+		return
+	if destination_scene == null and destination_scene_path.is_empty():
+		return
+	_transition_started = true
+	body.set_physics_process(false)
+	RoomTransition.change_scene(destination_scene, destination_scene_path, destination_spawn_position, ends_mission)

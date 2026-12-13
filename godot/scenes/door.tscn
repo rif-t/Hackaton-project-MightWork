@@ -14,5 +14,6 @@ script = ExtResource("1_door")
 shape = SubResource("RectangleShape2D_interaction")
 
 [node name="Visual" type="Polygon2D" parent="." unique_id=1816523960]
+visible = false
 color = Color(0.35, 0.2, 0.14, 1)
 polygon = PackedVector2Array(-24, -36, 24, -36, 24, 36, -24, 36)
