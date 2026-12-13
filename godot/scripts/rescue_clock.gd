@@ -5,11 +5,18 @@ signal game_won
 signal game_lost
 signal start_that
 
-const INITIAL_RESCUE_TIME := 30.0
-const AMBULANCE_ARRIVAL_TIME := 45.0
+const DEFAULT_RESCUE_TIME := 45.0
+const DEFAULT_AMBULANCE_ARRIVAL_TIME := 60.0
+# Key each run by its entry scene; room transitions keep using the same clock.
+const LEVEL_TIMINGS := {
+	"res://scenes/first_level/level_1_0.tscn": {
+		"rescue_time": 45.0,
+		"ambulance_time": 60.0,
+	}
+}
 
-var rescue_time_remaining := INITIAL_RESCUE_TIME
-var ambulance_time_remaining := AMBULANCE_ARRIVAL_TIME
+var rescue_time_remaining := DEFAULT_RESCUE_TIME
+var ambulance_time_remaining := DEFAULT_AMBULANCE_ARRIVAL_TIME
 var timer_revealed := false
 var game_finished := false
 var patient_name := "Постраждалий"
@@ -37,9 +44,10 @@ func _process(delta: float) -> void:
 		_ambulance_arrived = true
 
 
-func start_new_run() -> void:
-	rescue_time_remaining = INITIAL_RESCUE_TIME
-	ambulance_time_remaining = AMBULANCE_ARRIVAL_TIME
+func start_new_run(level_path: String = "") -> void:
+	var timings: Dictionary = LEVEL_TIMINGS.get(level_path, {})
+	rescue_time_remaining = timings.get("rescue_time", DEFAULT_RESCUE_TIME)
+	ambulance_time_remaining = timings.get("ambulance_time", DEFAULT_AMBULANCE_ARRIVAL_TIME)
 	timer_revealed = false
 	game_finished = false
 	patient_name = "Постраждалий"

@@ -6,6 +6,8 @@ extends Node2D
 @onready var button: Button = $Button
 @onready var starter: Button = $Desc/Content/Starter
 
+const PROLOGUE := preload("res://scenes/prologue.tscn")
+
 @export_category("Scripts(Level)")
 @export var level : PackedScene
 @export_category("Description")
@@ -50,6 +52,9 @@ func _on_button_pressed() -> void:
 	opened = !opened
 
 func _on_starter_pressed() -> void:
-	RescueClock.start_new_run()
 	SessionInventory.reset()
-	get_tree().change_scene_to_packed(level)
+	var prologue = PROLOGUE.instantiate()
+	prologue.level = level
+	get_tree().root.add_child(prologue)
+	get_tree().current_scene.queue_free()
+	get_tree().current_scene = prologue
