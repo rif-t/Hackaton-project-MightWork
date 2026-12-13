@@ -26,6 +26,8 @@ func change_scene(destination_scene: PackedScene, destination_scene_path: String
 	var scene_tree := get_tree()
 	if ends_mission:
 		RescueClock.abandon_mission()
+		destination_scene = null
+		destination_scene_path = "res://scenes/ending.tscn"
 	else:
 		scene_tree.set_meta("room_spawn_position", spawn_position)
 	var fade_out := scene_tree.create_tween()

@@ -46,6 +46,7 @@ func _ready() -> void:
 	RescueClock.ensure_started()
 	RescueClock.changed.connect(_on_rescue_clock_changed)
 	RescueClock.game_won.connect(_finish_game_successfully)
+	RescueClock.game_lost.connect(_finish_game_unsuccessfully)
 	body_view.scan_completed.connect(_on_scan_completed)
 	body_view.injury_selected.connect(_on_injury_selected)
 	bandage_minigame.finished.connect(_on_bandage_finished)
@@ -126,6 +127,7 @@ func _on_scan_completed(injury_index: int) -> void:
 		feedback_label.text = "Тут нічого помітного. Перевірте іншу ділянку."
 		return
 	_patient.discover_injury(injury_index)
+	RescueClock.record_body_analysis()
 	_reveal_rescue_timer()
 	body_view.configure(_patient.get_analysis_texture(), _patient.injuries, _patient.get_discovered_flags(), _patient.get_treated_flags())
 	body_hint.text = "Ушкодження знайдено. Перетягніть модель, щоб оглянути її."
@@ -326,7 +328,14 @@ func _finish_game_successfully() -> void:
 	var wake_tween := create_tween()
 	wake_tween.tween_property(victory_message, "modulate:a", 1.0, 1.0)
 	await wake_tween.finished
-	get_tree().change_scene_to_file("res://scenes/victory.tscn")
+	get_tree().change_scene_to_file("res://scenes/ending.tscn")
+
+
+func _finish_game_unsuccessfully() -> void:
+	if _game_finished:
+		return
+	_game_finished = true
+	get_tree().change_scene_to_file("res://scenes/ending.tscn")
 
 
 func _track_patient(patient: Casualty) -> void:
