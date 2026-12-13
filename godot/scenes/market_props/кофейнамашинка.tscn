@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/stuff/кофейнамашинка.png" id="1_texture"]
+
+[sub_resource type="RectangleShape2D" id="PropCollision"]
+size = Vector2(194, 214)
+
+[node name="MarketProp" type="StaticBody2D"]
+scale = Vector2(0.5, 0.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_texture")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("PropCollision")
