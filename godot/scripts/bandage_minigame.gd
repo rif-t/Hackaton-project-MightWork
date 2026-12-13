@@ -5,7 +5,7 @@ signal finished(succeeded: bool)
 signal cancel_requested
 
 const KEY_ANGLE_STEP := PI / 4.0
-const WRAP_RADIUS_FACTOR := 1.35
+const WRAP_RADIUS_FACTOR := 1.04
 const MIN_POINTER_MOVE_FACTOR := 0.015
 const WRAP_PATH_TOLERANCE_FACTOR := 0.16
 const TENSION_PULL_DISTANCE_FACTOR := 0.7
@@ -26,10 +26,11 @@ var _pressure := 0.0
 var _last_pointer := Vector2.ZERO
 var _marker_position := Vector2.ZERO
 var _last_angle := 0.0
+var _start_angle := 0.0
 var _last_position_on_wrap_path := true
 var _wrap_direction := 0
 var _last_key_progress := 0.0
-var _key_positions: Array[Vector2] = []
+var _key_progresses: Array[float] = []
 var failure_reason := ""
 
 
@@ -46,11 +47,13 @@ func begin(item: ItemData, injury: PatientInjury) -> void:
 	_wrap_direction = 0
 	_last_key_progress = 0.0
 	failure_reason = ""
-	_key_positions.clear()
+	_key_progresses.clear()
 	_marker_position = _start_marker()
 	_last_pointer = _marker_position
 	_last_angle = (_marker_position - _arm_center()).angle()
+	_start_angle = _last_angle
 	_last_position_on_wrap_path = true
+	_key_progresses.append(0.0)
 	queue_redraw()
 
 
@@ -59,7 +62,13 @@ func cancel() -> void:
 	_touch_index = -1
 	_item = null
 	_injury = null
-	_key_positions.clear()
+	_used_length = 0.0
+	_wrap_progress = 0.0
+	_tension = 0.0
+	_pressure = 0.0
+	_wrap_direction = 0
+	_last_key_progress = 0.0
+	_key_progresses.clear()
 	queue_redraw()
 
 
@@ -96,15 +105,15 @@ func _draw() -> void:
 		var wrap_point := center + Vector2.RIGHT.rotated(_last_angle) * wrap_radius
 		draw_line(wrap_point, _marker_position, item_color, 4.0, true)
 
-	if _key_positions.size() > 0:
+	if not _key_progresses.is_empty():
 		var trail := PackedVector2Array()
-		for point in _key_positions:
-			trail.append(point)
+		for progress in _key_progresses:
+			trail.append(_surface_point(progress, center))
 		if _dragging:
-			trail.append(_marker_position)
+			trail.append(_surface_point(_wrap_progress, center) if _tension <= 0.0 else _marker_position)
 		if trail.size() > 1:
 			draw_polyline(trail, item_color, 7.0, true)
-		for point in _key_positions:
+		for point in trail:
 			draw_circle(point, 5.0, Color("eee4cc"))
 
 	if _item.icon != null:
@@ -222,7 +231,7 @@ func _move_bandage(position: Vector2) -> void:
 			if _wrap_direction == 0:
 				_wrap_direction = movement_direction
 			if movement_direction == _wrap_direction:
-				_consume_wrap_angle(absolute_angle_delta, position)
+				_consume_wrap_angle(absolute_angle_delta)
 
 	_last_pointer = position
 	_last_angle = current_angle
@@ -232,14 +241,14 @@ func _move_bandage(position: Vector2) -> void:
 	queue_redraw()
 
 
-func _consume_wrap_angle(angle: float, position: Vector2) -> void:
+func _consume_wrap_angle(angle: float) -> void:
 	var remaining_length := maxf(0.0, _item.bandage_length - _used_length)
 	var accepted_angle := minf(angle, remaining_length / WRAP_RADIUS_FACTOR)
 	_wrap_progress += accepted_angle
 	_used_length = minf(_used_length + accepted_angle * WRAP_RADIUS_FACTOR, _item.bandage_length)
 	while _wrap_progress - _last_key_progress >= KEY_ANGLE_STEP:
-		_key_positions.append(position)
 		_last_key_progress += KEY_ANGLE_STEP
+		_key_progresses.append(_last_key_progress)
 	if _used_length >= _item.bandage_length - LENGTH_EPSILON:
 		_used_length = _item.bandage_length
 		_update_result()
@@ -309,6 +318,15 @@ func _draw_pressure_curve(rect: Rect2, color: Color) -> void:
 
 func _arm_center() -> Vector2:
 	return Vector2(size.x * 0.5, size.y * 0.36)
+
+
+func _surface_point(progress: float, center: Vector2) -> Vector2:
+	var direction := _wrap_direction if _wrap_direction != 0 else 1
+	var angle := _start_angle + direction * progress
+	var layer := floori(progress / TAU)
+	var surface_radius := _base_radius() * (1.0 - _pressure * 0.28) * WRAP_RADIUS_FACTOR
+	var layer_offset := layer * _base_radius() * 0.04
+	return center + Vector2.RIGHT.rotated(angle) * (surface_radius + layer_offset)
 
 
 func _base_radius() -> float:
