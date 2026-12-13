@@ -22,6 +22,7 @@ SessionInventory="*res://scripts/inventory.gd"
 RescueClock="*res://scripts/rescue_clock.gd"
 RoomTransition="*res://scripts/room_transition.gd"
 WindowControl="*uid://c0cxj7176ynl0"
+OstPlayer="*uid://ddhvpji4liklw"
 
 [display]
 
