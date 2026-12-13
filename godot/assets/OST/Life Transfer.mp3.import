@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dflc35t4j2my8"
+path="res://.godot/imported/Life Transfer.mp3-5b5ee66c1a805cb8ee5ffae84fd66327.mp3str"
+
+[deps]
+
+source_file="res://assets/OST/Life Transfer.mp3"
+dest_files=["res://.godot/imported/Life Transfer.mp3-5b5ee66c1a805cb8ee5ffae84fd66327.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

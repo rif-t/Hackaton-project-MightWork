@@ -1,60 +1,60 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene format=3 uid="uid://cqrnj4e5puybq"]
 
-[ext_resource type="Script" path="res://scripts/patient_interaction_ui.gd" id="1_ui"]
-[ext_resource type="Script" path="res://scripts/patient_body_view.gd" id="2_body_view"]
-[ext_resource type="Script" path="res://scripts/bandage_minigame.gd" id="3_bandage"]
+[ext_resource type="Script" uid="uid://ccdtrtjcdc6fw" path="res://scripts/patient_interaction_ui.gd" id="1_ui"]
+[ext_resource type="Script" uid="uid://bth5y1185p6lj" path="res://scripts/patient_body_view.gd" id="2_body_view"]
+[ext_resource type="Script" uid="uid://cdkbe4a7h3vin" path="res://scripts/bandage_minigame.gd" id="3_bandage"]
+
+[sub_resource type="StyleBoxFlat" id="CardStyle"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.14, 0.15, 0.13, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36, 0.37, 0.31, 1)
 
 [sub_resource type="StyleBoxEmpty" id="EmptyStyle"]
 
-[sub_resource type="StyleBoxFlat" id="CardStyle"]
-bg_color = Color(0.14, 0.15, 0.13, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.36, 0.37, 0.31, 1)
-content_margin_left = 14.0
-content_margin_top = 12.0
-content_margin_right = 14.0
-content_margin_bottom = 12.0
-
-[sub_resource type="StyleBoxFlat" id="PaperStyle"]
-bg_color = Color(0.14, 0.15, 0.13, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.36, 0.37, 0.31, 1)
-content_margin_left = 14.0
-content_margin_top = 12.0
-content_margin_right = 14.0
-content_margin_bottom = 12.0
-
 [sub_resource type="StyleBoxFlat" id="ButtonStyle"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
 bg_color = Color(0.18, 0.19, 0.16, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.42, 0.43, 0.37, 1)
+
+[sub_resource type="StyleBoxFlat" id="ButtonHoverStyle"]
 content_margin_left = 10.0
 content_margin_top = 8.0
 content_margin_right = 10.0
 content_margin_bottom = 8.0
-
-[sub_resource type="StyleBoxFlat" id="ButtonHoverStyle"]
-bg_color = Color(0.23, 0.24, 0.20, 1)
+bg_color = Color(0.23, 0.24, 0.2, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.54, 0.52, 0.43, 1)
-content_margin_left = 10.0
-content_margin_top = 8.0
-content_margin_right = 10.0
-content_margin_bottom = 8.0
 
-[node name="PatientInteractionUI" type="Control"]
+[sub_resource type="StyleBoxFlat" id="PaperStyle"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.14, 0.15, 0.13, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36, 0.37, 0.31, 1)
+
+[node name="PatientInteractionUI" type="Control" unique_id=2027977085]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -64,37 +64,38 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_ui")
 
-[node name="TasksPanel" type="PanelContainer" parent="."]
+[node name="TasksPanel" type="PanelContainer" parent="." unique_id=488674287]
 visible = false
+z_index = 1
 layout_mode = 0
 offset_left = 20.0
 offset_top = 104.0
 offset_right = 340.0
 offset_bottom = 240.0
-z_index = 1
 theme_override_styles/panel = SubResource("CardStyle")
 
-[node name="TasksContent" type="VBoxContainer" parent="TasksPanel"]
+[node name="TasksContent" type="VBoxContainer" parent="TasksPanel" unique_id=1843186017]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="TasksTitle" type="Label" parent="TasksPanel/TasksContent"]
+[node name="TasksTitle" type="Label" parent="TasksPanel/TasksContent" unique_id=940411914]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.72, 0.69, 0.56, 1)
 theme_override_font_sizes/font_size = 18
 text = "Завдання медика"
 
-[node name="TasksScroll" type="ScrollContainer" parent="TasksPanel/TasksContent"]
+[node name="TasksScroll" type="ScrollContainer" parent="TasksPanel/TasksContent" unique_id=645254515]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="TasksList" type="VBoxContainer" parent="TasksPanel/TasksContent/TasksScroll"]
+[node name="TasksList" type="VBoxContainer" parent="TasksPanel/TasksContent/TasksScroll" unique_id=428553541]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="Backdrop" type="ColorRect" parent="."]
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1397964371]
 visible = false
+z_index = 10
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -102,29 +103,26 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
-z_index = 10
-color = Color(0.015, 0.025, 0.02, 1.0)
+color = Color(0.015, 0.025, 0.02, 1)
 
-[node name="Dialog" type="PanelContainer" parent="Backdrop"]
+[node name="Dialog" type="PanelContainer" parent="Backdrop" unique_id=1271445851]
 layout_mode = 1
 anchors_preset = 15
-anchor_left = 0.0
-anchor_top = 0.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("EmptyStyle")
 
-[node name="DialogContent" type="VBoxContainer" parent="Backdrop/Dialog"]
+[node name="DialogContent" type="VBoxContainer" parent="Backdrop/Dialog" unique_id=913672433]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="Header" type="HBoxContainer" parent="Backdrop/Dialog/DialogContent"]
+[node name="Header" type="HBoxContainer" parent="Backdrop/Dialog/DialogContent" unique_id=1951893954]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Title" type="Label" parent="Backdrop/Dialog/DialogContent/Header"]
+[node name="Title" type="Label" parent="Backdrop/Dialog/DialogContent/Header" unique_id=501001615]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.86, 0.84, 0.77, 1)
@@ -132,58 +130,58 @@ theme_override_font_sizes/font_size = 25
 text = "Огляд постраждалого"
 vertical_alignment = 1
 
-[node name="CloseButton" type="Button" parent="Backdrop/Dialog/DialogContent/Header"]
+[node name="CloseButton" type="Button" parent="Backdrop/Dialog/DialogContent/Header" unique_id=1882275334]
 custom_minimum_size = Vector2(112, 52)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.82, 0.81, 0.73, 1)
 theme_override_colors/font_hover_color = Color(0.88, 0.86, 0.78, 1)
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("ButtonStyle")
-theme_override_styles/hover = SubResource("ButtonHoverStyle")
 theme_override_styles/pressed = SubResource("ButtonHoverStyle")
+theme_override_styles/hover = SubResource("ButtonHoverStyle")
 text = "Закрити"
 
-[node name="Workspace" type="VBoxContainer" parent="Backdrop/Dialog/DialogContent"]
+[node name="Workspace" type="VBoxContainer" parent="Backdrop/Dialog/DialogContent" unique_id=30283677]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 0
 
-[node name="BodyStage" type="PanelContainer" parent="Backdrop/Dialog/DialogContent/Workspace"]
+[node name="BodyStage" type="PanelContainer" parent="Backdrop/Dialog/DialogContent/Workspace" unique_id=475243173]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("EmptyStyle")
 
-[node name="BodyStageContent" type="VBoxContainer" parent="Backdrop/Dialog/DialogContent/Workspace/BodyStage"]
+[node name="BodyStageContent" type="VBoxContainer" parent="Backdrop/Dialog/DialogContent/Workspace/BodyStage" unique_id=2109879947]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="BodyHeader" type="HBoxContainer" parent="Backdrop/Dialog/DialogContent/Workspace/BodyStage/BodyStageContent"]
+[node name="BodyHeader" type="HBoxContainer" parent="Backdrop/Dialog/DialogContent/Workspace/BodyStage/BodyStageContent" unique_id=1385984711]
 layout_mode = 2
 
-[node name="BodyTitle" type="Label" parent="Backdrop/Dialog/DialogContent/Workspace/BodyStage/BodyStageContent/BodyHeader"]
+[node name="BodyTitle" type="Label" parent="Backdrop/Dialog/DialogContent/Workspace/BodyStage/BodyStageContent/BodyHeader" unique_id=1334169732]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.81, 0.74, 0.53, 1)
 theme_override_font_sizes/font_size = 16
 text = "Огляд тіла"
 
-[node name="MarkerLegend" type="Label" parent="Backdrop/Dialog/DialogContent/Workspace/BodyStage/BodyStageContent/BodyHeader"]
+[node name="MarkerLegend" type="Label" parent="Backdrop/Dialog/DialogContent/Workspace/BodyStage/BodyStageContent/BodyHeader" unique_id=1538628970]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.79, 0.77, 0.69, 1)
 theme_override_font_sizes/font_size = 13
 text = "Знахідки позначені цифрами"
 
-[node name="BodyView" type="Control" parent="Backdrop/Dialog/DialogContent/Workspace/BodyStage/BodyStageContent"]
+[node name="BodyView" type="Control" parent="Backdrop/Dialog/DialogContent/Workspace/BodyStage/BodyStageContent" unique_id=1614263674]
+texture_filter = 1
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 1
-texture_filter = 1
-clip_contents = true
 script = ExtResource("2_body_view")
 
-[node name="BodyHint" type="Label" parent="Backdrop/Dialog/DialogContent/Workspace/BodyStage/BodyStageContent"]
+[node name="BodyHint" type="Label" parent="Backdrop/Dialog/DialogContent/Workspace/BodyStage/BodyStageContent" unique_id=1195446559]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.75, 0.74, 0.67, 1)
 theme_override_font_sizes/font_size = 13
@@ -191,9 +189,10 @@ text = "Утримуйте для огляду · перетягуйте для 
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="AnalysisPanel" type="PanelContainer" parent="Backdrop"]
+[node name="AnalysisPanel" type="PanelContainer" parent="Backdrop" unique_id=526374301]
 visible = false
 layout_mode = 1
+anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
@@ -205,75 +204,63 @@ offset_bottom = -16.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("PaperStyle")
 
-[node name="AnalysisContent" type="VBoxContainer" parent="Backdrop/AnalysisPanel"]
+[node name="AnalysisContent" type="VBoxContainer" parent="Backdrop/AnalysisPanel" unique_id=2145241328]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="SectionTitle" type="Label" parent="Backdrop/AnalysisPanel/AnalysisContent"]
+[node name="SectionTitle" type="Label" parent="Backdrop/AnalysisPanel/AnalysisContent" unique_id=973180720]
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.73, 0.71, 0.62, 1)
 theme_override_font_sizes/font_size = 16
 text = "АНАЛІЗ"
 
-[node name="InjuryTitle" type="Label" parent="Backdrop/AnalysisPanel/AnalysisContent"]
+[node name="InjuryTitle" type="Label" parent="Backdrop/AnalysisPanel/AnalysisContent" unique_id=1340590422]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.88, 0.86, 0.78, 1)
 theme_override_font_sizes/font_size = 18
 text = "Первинний огляд"
 autowrap_mode = 3
 
-[node name="BodyZone" type="Label" parent="Backdrop/AnalysisPanel/AnalysisContent"]
+[node name="BodyZone" type="Label" parent="Backdrop/AnalysisPanel/AnalysisContent" unique_id=280331620]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.71, 0.62, 0.48, 1)
 theme_override_font_sizes/font_size = 14
 text = "Оберіть ділянку"
 
-[node name="Details" type="Label" parent="Backdrop/AnalysisPanel/AnalysisContent"]
+[node name="Details" type="Label" parent="Backdrop/AnalysisPanel/AnalysisContent" unique_id=686349990]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.78, 0.77, 0.70, 1)
+theme_override_colors/font_color = Color(0.78, 0.77, 0.7, 1)
 theme_override_font_sizes/font_size = 14
 text = "Торкніться ділянки тіла, щоб провести огляд."
 autowrap_mode = 3
 
-[node name="Feedback" type="Label" parent="Backdrop/AnalysisPanel/AnalysisContent"]
+[node name="Feedback" type="Label" parent="Backdrop/AnalysisPanel/AnalysisContent" unique_id=898042594]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.71, 0.62, 0.48, 1)
 theme_override_font_sizes/font_size = 13
-text = ""
 autowrap_mode = 3
 
-[node name="SuppliesTitle" type="Label" parent="Backdrop/AnalysisPanel/AnalysisContent"]
+[node name="SuppliesTitle" type="Label" parent="Backdrop/AnalysisPanel/AnalysisContent" unique_id=1685283105]
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.73, 0.71, 0.62, 1)
 theme_override_font_sizes/font_size = 13
 text = "Предмети для допомоги"
 
-[node name="SuppliesScroll" type="ScrollContainer" parent="Backdrop/AnalysisPanel/AnalysisContent"]
+[node name="SuppliesScroll" type="ScrollContainer" parent="Backdrop/AnalysisPanel/AnalysisContent" unique_id=2029983343]
 visible = false
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
-clip_contents = true
 
-[node name="SuppliesList" type="VBoxContainer" parent="Backdrop/AnalysisPanel/AnalysisContent/SuppliesScroll"]
+[node name="SuppliesList" type="VBoxContainer" parent="Backdrop/AnalysisPanel/AnalysisContent/SuppliesScroll" unique_id=232577813]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 6
 
-[node name="MinigameOverlay" type="ColorRect" parent="Backdrop"]
+[node name="MinigameOverlay" type="ColorRect" parent="Backdrop" unique_id=1543597307]
 visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
 z_index = 20
-color = Color(0.04, 0.045, 0.035, 1.0)
-
-[node name="BandageMinigame" type="Control" parent="Backdrop/MinigameOverlay"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -281,89 +268,97 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
+color = Color(0.04, 0.045, 0.035, 1)
+
+[node name="BandageMinigame" type="Control" parent="Backdrop/MinigameOverlay" unique_id=131713154]
 texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
 script = ExtResource("3_bandage")
 
-[node name="BandageTrail" type="Line2D" parent="Backdrop/MinigameOverlay/BandageMinigame"]
+[node name="BandageTrail" type="Line2D" parent="Backdrop/MinigameOverlay/BandageMinigame" unique_id=417556090]
 z_index = 1
 texture_filter = 1
 width = 7.0
+joint_mode = 2
 begin_cap_mode = 2
 end_cap_mode = 2
-joint_mode = 2
 antialiased = true
 
-[node name="BandageMarker" type="TextureRect" parent="Backdrop/MinigameOverlay/BandageMinigame"]
+[node name="BandageMarker" type="TextureRect" parent="Backdrop/MinigameOverlay/BandageMinigame" unique_id=61941407]
+z_index = 2
+texture_filter = 1
+layout_mode = 0
 offset_right = 48.0
 offset_bottom = 48.0
 mouse_filter = 2
-z_index = 2
-texture_filter = 1
 expand_mode = 1
 stretch_mode = 5
 
-[node name="RescueTimer" type="PanelContainer" parent="."]
+[node name="RescueTimer" type="PanelContainer" parent="." unique_id=807574780]
 visible = false
+z_index = 30
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.0
 anchor_right = 0.5
-anchor_bottom = 0.0
 offset_left = -120.0
 offset_top = 14.0
 offset_right = 120.0
 offset_bottom = 130.0
 grow_horizontal = 2
 mouse_filter = 2
-z_index = 30
 theme_override_styles/panel = SubResource("CardStyle")
 
-[node name="TimerContent" type="VBoxContainer" parent="RescueTimer"]
+[node name="TimerContent" type="VBoxContainer" parent="RescueTimer" unique_id=553232206]
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="TimerTitle" type="Label" parent="RescueTimer/TimerContent"]
+[node name="TimerTitle" type="Label" parent="RescueTimer/TimerContent" unique_id=50664047]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.72, 0.69, 0.56, 1)
 theme_override_font_sizes/font_size = 13
 text = "ЧАС НА ДОПОМОГУ"
 horizontal_alignment = 1
 
-[node name="TimerValue" type="Label" parent="RescueTimer/TimerContent"]
+[node name="TimerValue" type="Label" parent="RescueTimer/TimerContent" unique_id=270375921]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.87, 0.85, 0.78, 1)
 theme_override_font_sizes/font_size = 24
 text = "01:00"
 horizontal_alignment = 1
 
-[node name="AmbulanceTitle" type="Label" parent="RescueTimer/TimerContent"]
+[node name="AmbulanceTitle" type="Label" parent="RescueTimer/TimerContent" unique_id=544190350]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.72, 0.69, 0.56, 1)
 theme_override_font_sizes/font_size = 13
 text = "ПРИЇЗД ШВИДКОЇ"
 horizontal_alignment = 1
 
-[node name="AmbulanceValue" type="Label" parent="RescueTimer/TimerContent"]
+[node name="AmbulanceValue" type="Label" parent="RescueTimer/TimerContent" unique_id=760471205]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.87, 0.85, 0.78, 1)
 theme_override_font_sizes/font_size = 20
 text = "01:00"
 horizontal_alignment = 1
 
-[node name="VictoryOverlay" type="ColorRect" parent="."]
+[node name="VictoryOverlay" type="ColorRect" parent="." unique_id=1360538923]
 visible = false
+z_index = 40
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
-z_index = 40
 color = Color(0.015, 0.025, 0.02, 0.88)
 
-[node name="VictoryCard" type="PanelContainer" parent="VictoryOverlay"]
+[node name="VictoryCard" type="PanelContainer" parent="VictoryOverlay" unique_id=1902366307]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -378,22 +373,22 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("CardStyle")
 
-[node name="VictoryContent" type="VBoxContainer" parent="VictoryOverlay/VictoryCard"]
+[node name="VictoryContent" type="VBoxContainer" parent="VictoryOverlay/VictoryCard" unique_id=1015808148]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="VictoryTitle" type="Label" parent="VictoryOverlay/VictoryCard/VictoryContent"]
+[node name="VictoryTitle" type="Label" parent="VictoryOverlay/VictoryCard/VictoryContent" unique_id=808023522]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.72, 0.69, 0.56, 1)
 theme_override_font_sizes/font_size = 16
 text = "ПОСТРАЖДАЛИЙ ПРИХОДИТЬ ДО ТЯМИ"
 horizontal_alignment = 1
 
-[node name="VictoryMessage" type="Label" parent="VictoryOverlay/VictoryCard/VictoryContent"]
+[node name="VictoryMessage" type="Label" parent="VictoryOverlay/VictoryCard/VictoryContent" unique_id=570867309]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.88, 0.86, 0.78, 1)
 theme_override_font_sizes/font_size = 25
 text = "Швидка встигла вчасно."
 horizontal_alignment = 1
 autowrap_mode = 3
-modulate = Color(1, 1, 1, 0)

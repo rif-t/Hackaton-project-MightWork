@@ -1,13 +1,16 @@
-[gd_scene load_steps=11 format=3 uid="uid://deekvlwf4sd4k"]
+[gd_scene format=3 uid="uid://deekvlwf4sd4k"]
 
 [ext_resource type="PackedScene" uid="uid://d3imk8pgdw8ng" path="res://scenes/player.tscn" id="1_player"]
-[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="2_door"]
+[ext_resource type="Script" uid="uid://w03q5k3an4yv" path="res://scripts/level_1_0.gd" id="1_xwsgu"]
+[ext_resource type="PackedScene" uid="uid://ojuifico64ly" path="res://scenes/door.tscn" id="2_door"]
 [ext_resource type="PackedScene" path="res://scenes/first_level/level_1_1.tscn" id="3_destination"]
-[ext_resource type="PackedScene" path="res://scenes/item_pickup.tscn" id="4_item_pickup"]
+[ext_resource type="PackedScene" uid="uid://d1670whp6yfby" path="res://scenes/item_pickup.tscn" id="4_item_pickup"]
 [ext_resource type="Resource" path="res://items/sample_item.tres" id="5_sample_item"]
-[ext_resource type="PackedScene" path="res://scenes/patient.tscn" id="6_patient"]
-[ext_resource type="Resource" path="res://items/field_dressing.tres" id="7_field_dressing"]
+[ext_resource type="PackedScene" uid="uid://1dnedf5oxu14" path="res://scenes/patient.tscn" id="6_patient"]
+[ext_resource type="Resource" uid="uid://dpja088gul36x" path="res://items/field_dressing.tres" id="7_field_dressing"]
 [ext_resource type="Resource" path="res://items/scarf.tres" id="8_scarf"]
+[ext_resource type="AudioStream" uid="uid://b6j4njxp4e1rv" path="res://assets/OST/Handle the point.mp3" id="10_6vtcx"]
+[ext_resource type="Script" uid="uid://dk3soj6uy165a" path="res://scripts/ost_player.gd" id="10_esliw"]
 
 [sub_resource type="RectangleShape2D" id="ArenaHorizontalWall"]
 size = Vector2(960, 24)
@@ -16,6 +19,7 @@ size = Vector2(960, 24)
 size = Vector2(24, 540)
 
 [node name="Level10" type="Node2D" unique_id=1414782976]
+script = ExtResource("1_xwsgu")
 
 [node name="Floor" type="Polygon2D" parent="." unique_id=1025335221]
 color = Color(0.055, 0.075, 0.1, 1)
@@ -65,21 +69,25 @@ polygon = PackedVector2Array(-12, -270, 12, -270, 12, 270, -12, 270)
 
 [node name="Player" parent="." unique_id=1147577923 instance=ExtResource("1_player")]
 
-[node name="Door" parent="." instance=ExtResource("2_door")]
+[node name="Door" parent="." unique_id=449591376 instance=ExtResource("2_door")]
 position = Vector2(360, 0)
 destination_scene = ExtResource("3_destination")
 
-[node name="ScissorsPickup" parent="." instance=ExtResource("4_item_pickup")]
+[node name="ScissorsPickup" parent="." unique_id=1173025386 instance=ExtResource("4_item_pickup")]
 position = Vector2(80, 40)
 item = ExtResource("5_sample_item")
 
-[node name="Nikita" parent="." instance=ExtResource("6_patient")]
+[node name="Nikita" parent="." unique_id=1367097847 instance=ExtResource("6_patient")]
 position = Vector2(180, 0)
 
-[node name="FieldDressingPickup" parent="." instance=ExtResource("4_item_pickup")]
+[node name="FieldDressingPickup" parent="." unique_id=2075702177 instance=ExtResource("4_item_pickup")]
 position = Vector2(-220, 150)
 item = ExtResource("7_field_dressing")
 
-[node name="ScarfPickup" parent="." instance=ExtResource("4_item_pickup")]
+[node name="ScarfPickup" parent="." unique_id=1077004474 instance=ExtResource("4_item_pickup")]
 position = Vector2(-220, 70)
 item = ExtResource("8_scarf")
+
+[node name="OST Player" type="AudioStreamPlayer" parent="." unique_id=2041224848]
+stream = ExtResource("10_6vtcx")
+script = ExtResource("10_esliw")
