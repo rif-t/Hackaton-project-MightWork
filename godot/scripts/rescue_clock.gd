@@ -59,8 +59,8 @@ func reveal_timer() -> void:
 	changed.emit()
 
 
-func register_patient(name: String, total_injuries: int) -> void:
-	patient_name = name
+func register_patient(new_patient_name: String, total_injuries: int) -> void:
+	patient_name = new_patient_name
 	injury_total = total_injuries
 
 

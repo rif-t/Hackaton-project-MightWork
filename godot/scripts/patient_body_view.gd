@@ -3,8 +3,6 @@ extends Control
 
 signal scan_completed(injury_index: int)
 signal injury_selected(index: int)
-signal injury_targeted(index: int)
-signal invalid_target_selected
 
 const MIN_ZOOM := 1.0
 const MAX_ZOOM := 2.8
@@ -22,7 +20,6 @@ var _selected_injury_index := -1
 var _image_rect := Rect2()
 var _zoom := MIN_ZOOM
 var _pan := Vector2.ZERO
-var _treatment_mode := false
 var _pointer_down := false
 var _pointer_dragging := false
 var _pointer_touch_id := -1
@@ -56,7 +53,6 @@ func configure(texture: Texture2D, patient_injuries: Array[PatientInjury], found
 func reset_view() -> void:
 	_zoom = MIN_ZOOM
 	_pan = Vector2.ZERO
-	_treatment_mode = false
 	_selected_injury_index = -1
 	_pointer_down = false
 	_pointer_dragging = false
@@ -66,11 +62,6 @@ func reset_view() -> void:
 	_scanning = false
 	_holding_analysis = false
 	_analysis_zoom = 1.0
-	queue_redraw()
-
-
-func set_treatment_mode(active: bool) -> void:
-	_treatment_mode = active
 	queue_redraw()
 
 
@@ -108,9 +99,9 @@ func _draw() -> void:
 		if not discovered[index] or injuries[index] == null:
 			continue
 		var selected := index == _selected_injury_index
-		var marker_color := Color("a56857") if _treatment_mode else Color("a89c72")
+		var marker_color := Color("a89c72")
 		if not selected:
-			marker_color = Color("7b7156") if _treatment_mode else Color("827d68")
+			marker_color = Color("827d68")
 		if index < treated.size() and treated[index]:
 			marker_color = Color("77786d")
 		var center := _hotspot_center(index)
@@ -240,19 +231,11 @@ func _move_pointer(position: Vector2, relative: Vector2) -> void:
 func _activate(position: Vector2) -> void:
 	_image_rect = _current_image_rect()
 	var index := _find_injury_at(position)
-	if _treatment_mode:
-		if index >= 0 and index < discovered.size() and discovered[index]:
-			injury_targeted.emit(index)
-		else:
-			invalid_target_selected.emit()
-		return
 	if index >= 0 and index < discovered.size() and discovered[index]:
 		injury_selected.emit(index)
 
 
 func _start_hold_analysis(position: Vector2) -> void:
-	if _treatment_mode:
-		return
 	_image_rect = _current_image_rect()
 	var index := _find_injury_at(position)
 	if index >= 0 and index < discovered.size() and discovered[index]:
