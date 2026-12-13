@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://b0cljlipct7o"]
+
+[ext_resource type="PackedScene" uid="uid://d3imk8pgdw8ng" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://ojuifico64ly" path="res://scenes/door.tscn" id="2_door"]
+[ext_resource type="Texture2D" uid="uid://ua5v1c3nk5mx" path="res://assets/locations/location1/Кімната2.jpg" id="3_location"]
+
+[sub_resource type="RectangleShape2D" id="TopWallPart"]
+size = Vector2(234, 24)
+
+[sub_resource type="RectangleShape2D" id="HorizontalWall"]
+size = Vector2(540, 24)
+
+[sub_resource type="RectangleShape2D" id="LeftWall"]
+size = Vector2(24, 100)
+
+[sub_resource type="RectangleShape2D" id="RightWallTop"]
+size = Vector2(24, 70)
+
+[sub_resource type="RectangleShape2D" id="RightWallBottom"]
+size = Vector2(24, 190)
+
+[sub_resource type="RectangleShape2D" id="Shelf"]
+size = Vector2(18, 100)
+
+[sub_resource type="RectangleShape2D" id="Staircase"]
+size = Vector2(100, 110)
+
+[sub_resource type="RectangleShape2D" id="WestRubble"]
+size = Vector2(120, 180)
+
+[node name="Room2" type="Node2D" unique_id=897440262]
+metadata/camera_bounds = Rect2i(-396, -223, 792, 446)
+
+[node name="Background" type="Sprite2D" parent="." unique_id=2048862064]
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("3_location")
+
+[node name="Walls" type="Node2D" parent="." unique_id=1507355268]
+scale = Vector2(1.2, 1.2)
+
+[node name="NorthWall" type="StaticBody2D" parent="Walls" unique_id=179794643]
+position = Vector2(0, -148)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/NorthWall" unique_id=1546130635]
+position = Vector2(-131, 90)
+shape = SubResource("TopWallPart")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls/NorthWall" unique_id=728857158]
+position = Vector2(97, 81)
+shape = SubResource("TopWallPart")
+
+[node name="SouthWall" type="StaticBody2D" parent="Walls" unique_id=346052489]
+position = Vector2(0, 145)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/SouthWall" unique_id=463559061]
+shape = SubResource("HorizontalWall")
+
+[node name="WestWallTop" type="StaticBody2D" parent="Walls" unique_id=1220100972]
+position = Vector2(-270, -72)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WestWallTop" unique_id=248844724]
+position = Vector2(27, 9)
+shape = SubResource("LeftWall")
+
+[node name="WestWallBottom" type="StaticBody2D" parent="Walls" unique_id=456117296]
+position = Vector2(-270, 72)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WestWallBottom" unique_id=318824914]
+shape = SubResource("LeftWall")
+
+[node name="EastWallTop" type="StaticBody2D" parent="Walls" unique_id=269950317]
+position = Vector2(270, -155)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/EastWallTop" unique_id=472576768]
+shape = SubResource("RightWallTop")
+
+[node name="EastWallBottom" type="StaticBody2D" parent="Walls" unique_id=1211105652]
+position = Vector2(270, 65)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/EastWallBottom" unique_id=1513296351]
+shape = SubResource("RightWallBottom")
+
+[node name="Debris" type="StaticBody2D" parent="Walls" unique_id=1749332100]
+position = Vector2(-140, 60)
+
+[node name="ShelfObstacle" type="StaticBody2D" parent="Walls" unique_id=946074664]
+position = Vector2(-190, -65)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/ShelfObstacle" unique_id=136227698]
+shape = SubResource("Shelf")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls/ShelfObstacle" unique_id=466166402]
+position = Vector2(52, 0)
+shape = SubResource("Shelf")
+
+[node name="WestCabinet" type="StaticBody2D" parent="Walls" unique_id=73426794]
+position = Vector2(-35, -105)
+
+[node name="EastCabinet" type="StaticBody2D" parent="Walls" unique_id=350868521]
+position = Vector2(112, -105)
+
+[node name="StaircaseObstacle" type="StaticBody2D" parent="Walls" unique_id=1777657228]
+position = Vector2(220, -75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/StaircaseObstacle" unique_id=65063318]
+position = Vector2(25, -1.666666)
+shape = SubResource("Staircase")
+
+[node name="WestRubbleObstacle" type="StaticBody2D" parent="Walls" unique_id=1225539505]
+position = Vector2(-275, 75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WestRubbleObstacle" unique_id=1880890171]
+shape = SubResource("WestRubble")
+
+[node name="SmallDebris" type="StaticBody2D" parent="Walls" unique_id=1455026783]
+position = Vector2(65, -5)
+
+[node name="Player" parent="." unique_id=1019625753 instance=ExtResource("1_player")]
+position = Vector2(-133, -5)
+
+[node name="MallDoor" parent="." unique_id=1119996409 instance=ExtResource("2_door")]
+position = Vector2(231.6, -67.20001)
+rotation = -0.98200583
+destination_scene_path = "res://scenes/first_level/level_1_0.tscn"
+destination_spawn_position = Vector2(-98, -190)

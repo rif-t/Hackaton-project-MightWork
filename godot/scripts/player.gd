@@ -9,6 +9,7 @@ extends CharacterBody2D
 @onready var inventory_ui: InventoryUI = $CanvasLayer/InventoryUI
 @onready var patient_ui: PatientInteractionUI = $CanvasLayer/PatientInteractionUI
 @onready var interaction_area: Area2D = $InteractionArea
+@onready var camera: Camera2D = $Camera2D
 
 var can_move := true
 var _input_dir := Vector2.ZERO
@@ -20,6 +21,16 @@ var _interaction_casualty: Casualty
 
 
 func _ready() -> void:
+	var scene_tree := get_tree()
+	if scene_tree.has_meta("room_spawn_position"):
+		global_position = scene_tree.get_meta("room_spawn_position")
+		scene_tree.remove_meta("room_spawn_position")
+	if get_parent().has_meta("camera_bounds"):
+		var camera_bounds: Rect2i = get_parent().get_meta("camera_bounds")
+		camera.limit_left = camera_bounds.position.x
+		camera.limit_top = camera_bounds.position.y
+		camera.limit_right = camera_bounds.end.x
+		camera.limit_bottom = camera_bounds.end.y
 	add_to_group("player")
 	inventory_ui.setup(inventory)
 	patient_ui.setup(inventory)
@@ -114,7 +125,7 @@ func _interact_nearby() -> void:
 		return
 	var pickup := _interaction_pickup
 	var item: ItemData = pickup.item
-	if inventory.add_item(item):
+	if inventory.add_item(item, pickup.get_pickup_id()):
 		inventory_ui.show_message("Підібрано: " + item.display_name)
 		_nearby_pickups.erase(pickup)
 		pickup.queue_free()

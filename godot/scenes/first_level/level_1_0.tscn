@@ -1,90 +1,248 @@
 [gd_scene format=3 uid="uid://deekvlwf4sd4k"]
 
 [ext_resource type="PackedScene" uid="uid://d3imk8pgdw8ng" path="res://scenes/player.tscn" id="1_player"]
-[ext_resource type="Script" uid="uid://w03q5k3an4yv" path="res://scripts/level_1_0.gd" id="1_xwsgu"]
 [ext_resource type="PackedScene" uid="uid://ojuifico64ly" path="res://scenes/door.tscn" id="2_door"]
-[ext_resource type="PackedScene" path="res://scenes/first_level/level_1_1.tscn" id="3_destination"]
 [ext_resource type="PackedScene" uid="uid://d1670whp6yfby" path="res://scenes/item_pickup.tscn" id="4_item_pickup"]
 [ext_resource type="Resource" path="res://items/sample_item.tres" id="5_sample_item"]
 [ext_resource type="PackedScene" uid="uid://1dnedf5oxu14" path="res://scenes/patient.tscn" id="6_patient"]
 [ext_resource type="Resource" uid="uid://dpja088gul36x" path="res://items/field_dressing.tres" id="7_field_dressing"]
 [ext_resource type="Resource" path="res://items/scarf.tres" id="8_scarf"]
-[ext_resource type="AudioStream" uid="uid://b6j4njxp4e1rv" path="res://assets/OST/Handle the point.mp3" id="10_6vtcx"]
-[ext_resource type="Script" uid="uid://dk3soj6uy165a" path="res://scripts/ost_player.gd" id="10_esliw"]
+[ext_resource type="Texture2D" uid="uid://cvsx4rrs3olu7" path="res://assets/locations/location1/ТРЦшарнижній.png" id="9_location"]
+[ext_resource type="PackedScene" path="res://scenes/first_level/level_1_3.tscn" id="10_top_room"]
+[ext_resource type="PackedScene" path="res://scenes/game_over.tscn" id="11_game_over"]
+[ext_resource type="Texture2D" uid="uid://fm4j1jbdqg0c" path="res://assets/locations/location1/ТРЦшарверхній.png" id="12_foreground"]
+[ext_resource type="PackedScene" uid="uid://d3eagrlw5vgqe" path="res://scenes/first_level/level_1_2.tscn" id="13_bottom_room"]
 
 [sub_resource type="RectangleShape2D" id="ArenaHorizontalWall"]
-size = Vector2(960, 24)
+size = Vector2(1344, 24)
 
 [sub_resource type="RectangleShape2D" id="ArenaVerticalWall"]
-size = Vector2(24, 540)
+size = Vector2(24, 756)
+
+[sub_resource type="RectangleShape2D" id="NorthShopWall"]
+size = Vector2(390, 36)
+
+[sub_resource type="RectangleShape2D" id="NorthShopWallRight"]
+size = Vector2(390, 36)
+
+[sub_resource type="RectangleShape2D" id="BottomRoomWallLeft"]
+size = Vector2(360, 24)
+
+[sub_resource type="RectangleShape2D" id="BottomRoomWallRight"]
+size = Vector2(345, 32)
+
+[sub_resource type="RectangleShape2D" id="BottomRoomSideWall"]
+size = Vector2(24, 190)
+
+[sub_resource type="RectangleShape2D" id="BottomRoomSouthWallLeft"]
+size = Vector2(320, 24)
+
+[sub_resource type="RectangleShape2D" id="BottomRoomSouthWallRight"]
+size = Vector2(330, 24)
+
+[sub_resource type="RectangleShape2D" id="CentralRubble"]
+size = Vector2(220, 160)
+
+[sub_resource type="RectangleShape2D" id="EastRubble"]
+size = Vector2(220, 190)
+
+[sub_resource type="RectangleShape2D" id="WestDebris"]
+size = Vector2(121, 150)
 
 [node name="Level10" type="Node2D" unique_id=1414782976]
-script = ExtResource("1_xwsgu")
+metadata/camera_bounds = Rect2i(-672, -378, 1344, 756)
 
 [node name="Floor" type="Polygon2D" parent="." unique_id=1025335221]
+z_index = -2
 color = Color(0.055, 0.075, 0.1, 1)
-polygon = PackedVector2Array(-480, -270, 480, -270, 480, 270, -480, 270)
+polygon = PackedVector2Array(-672, -378, 672, -378, 672, 378, -672, 378)
+
+[node name="LocationSprite" type="Sprite2D" parent="." unique_id=1107115635]
+z_index = -1
+texture = ExtResource("9_location")
+
+[node name="ForegroundSprite" type="Sprite2D" parent="." unique_id=741119492]
+z_index = 1
+texture = ExtResource("12_foreground")
 
 [node name="Walls" type="Node2D" parent="." unique_id=770765356]
 
 [node name="Top" type="StaticBody2D" parent="Walls" unique_id=373862577]
-position = Vector2(0, -270)
+position = Vector2(0, -378)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Top" unique_id=1934182069]
 shape = SubResource("ArenaHorizontalWall")
 
 [node name="Visual" type="Polygon2D" parent="Walls/Top" unique_id=2093234153]
+visible = false
 color = Color(0.18, 0.25, 0.32, 1)
-polygon = PackedVector2Array(-480, -12, 480, -12, 480, 12, -480, 12)
+polygon = PackedVector2Array(-672, -12, 672, -12, 672, 12, -672, 12)
 
 [node name="Bottom" type="StaticBody2D" parent="Walls" unique_id=519005431]
-position = Vector2(0, 270)
+position = Vector2(0, 378)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Bottom" unique_id=2100314979]
 shape = SubResource("ArenaHorizontalWall")
 
 [node name="Visual" type="Polygon2D" parent="Walls/Bottom" unique_id=1518683508]
+visible = false
 color = Color(0.18, 0.25, 0.32, 1)
-polygon = PackedVector2Array(-480, -12, 480, -12, 480, 12, -480, 12)
+polygon = PackedVector2Array(-672, -12, 672, -12, 672, 12, -672, 12)
 
 [node name="Left" type="StaticBody2D" parent="Walls" unique_id=1779408781]
-position = Vector2(-480, 0)
+position = Vector2(-672, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Left" unique_id=828938994]
 shape = SubResource("ArenaVerticalWall")
 
 [node name="Visual" type="Polygon2D" parent="Walls/Left" unique_id=812202786]
+visible = false
 color = Color(0.18, 0.25, 0.32, 1)
-polygon = PackedVector2Array(-12, -270, 12, -270, 12, 270, -12, 270)
+polygon = PackedVector2Array(-12, -378, 12, -378, 12, 378, -12, 378)
 
 [node name="Right" type="StaticBody2D" parent="Walls" unique_id=362375171]
-position = Vector2(480, 0)
+position = Vector2(672, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Right" unique_id=1384572844]
 shape = SubResource("ArenaVerticalWall")
 
 [node name="Visual" type="Polygon2D" parent="Walls/Right" unique_id=700771838]
+visible = false
 color = Color(0.18, 0.25, 0.32, 1)
-polygon = PackedVector2Array(-12, -270, 12, -270, 12, 270, -12, 270)
+polygon = PackedVector2Array(-12, -378, 12, -378, 12, 378, -12, 378)
+
+[node name="NorthShopLeft" type="StaticBody2D" parent="Walls" unique_id=789486376]
+position = Vector2(-347, -210)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/NorthShopLeft" unique_id=1215730080]
+position = Vector2(-7, -16)
+shape = SubResource("NorthShopWall")
+
+[node name="NorthShopRight" type="StaticBody2D" parent="Walls" unique_id=903530553]
+position = Vector2(119, -210)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/NorthShopRight" unique_id=1712717877]
+position = Vector2(49, -16)
+shape = SubResource("NorthShopWallRight")
+
+[node name="BottomRoomNorthWestWall" type="StaticBody2D" parent="Walls" unique_id=457643745]
+position = Vector2(-362, 142)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomRoomNorthWestWall" unique_id=810378278]
+position = Vector2(18, 193)
+shape = SubResource("BottomRoomWallLeft")
+
+[node name="BottomRoomNorthEastWall" type="StaticBody2D" parent="Walls" unique_id=22789456]
+position = Vector2(143, 142)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomRoomNorthEastWall" unique_id=1187152520]
+position = Vector2(-22, 188)
+shape = SubResource("BottomRoomWallRight")
+
+[node name="BottomRoomWestWall" type="StaticBody2D" parent="Walls" unique_id=711196279]
+position = Vector2(-542, 237)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomRoomWestWall" unique_id=277841736]
+shape = SubResource("BottomRoomSideWall")
+
+[node name="BottomRoomEastWall" type="StaticBody2D" parent="Walls" unique_id=601613408]
+position = Vector2(308, 237)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomRoomEastWall" unique_id=2113224808]
+shape = SubResource("BottomRoomSideWall")
+
+[node name="BottomRoomSouthWestWall" type="StaticBody2D" parent="Walls" unique_id=173101279]
+position = Vector2(-382, 336)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomRoomSouthWestWall" unique_id=1261087057]
+shape = SubResource("BottomRoomSouthWallLeft")
+
+[node name="CollisionShape2DExtra1" type="CollisionShape2D" parent="Walls/BottomRoomSouthWestWall" unique_id=781308379]
+position = Vector2(26, -569)
+rotation = 1.5656776
+shape = SubResource("BottomRoomSouthWallLeft")
+
+[node name="CollisionShape2DExtra2" type="CollisionShape2D" parent="Walls/BottomRoomSouthWestWall" unique_id=1811143351]
+position = Vector2(-16, -571)
+rotation = -1.5597281
+shape = SubResource("BottomRoomSouthWallLeft")
+
+[node name="CollisionShape2DExtra3" type="CollisionShape2D" parent="Walls/BottomRoomSouthWestWall" unique_id=1917232943]
+position = Vector2(-139, -577)
+rotation = 1.5980513
+shape = SubResource("BottomRoomSouthWallLeft")
+
+[node name="BottomRoomSouthEastWall" type="StaticBody2D" parent="Walls" unique_id=1179542880]
+position = Vector2(143, 336)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomRoomSouthEastWall" unique_id=362597260]
+shape = SubResource("BottomRoomSouthWallRight")
+
+[node name="CentralRubble" type="StaticBody2D" parent="Walls" unique_id=2085082386]
+position = Vector2(-22, -78)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/CentralRubble" unique_id=160664434]
+position = Vector2(138, 4)
+shape = SubResource("CentralRubble")
+
+[node name="EastRubble" type="StaticBody2D" parent="Walls" unique_id=2025696775]
+position = Vector2(545, -25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/EastRubble" unique_id=1048638539]
+position = Vector2(-2, 53)
+shape = SubResource("EastRubble")
+
+[node name="CollisionShape2DExtra1" type="CollisionShape2D" parent="Walls/EastRubble" unique_id=878397809]
+position = Vector2(-126, -138)
+shape = SubResource("EastRubble")
+
+[node name="CollisionShape2DExtra2" type="CollisionShape2D" parent="Walls/EastRubble" unique_id=2066509250]
+position = Vector2(-112, 266)
+shape = SubResource("EastRubble")
+
+[node name="WestDebris" type="StaticBody2D" parent="Walls" unique_id=1248010394]
+position = Vector2(-617, 53)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WestDebris" unique_id=279089838]
+position = Vector2(12.5, -211)
+shape = SubResource("WestDebris")
+
+[node name="CollisionShape2DExtra" type="CollisionShape2D" parent="Walls/WestDebris" unique_id=1829271897]
+position = Vector2(13, 168)
+shape = SubResource("WestDebris")
 
 [node name="Player" parent="." unique_id=1147577923 instance=ExtResource("1_player")]
+position = Vector2(-118, -47)
 
-[node name="Door" parent="." unique_id=449591376 instance=ExtResource("2_door")]
-position = Vector2(360, 0)
-destination_scene = ExtResource("3_destination")
+[node name="Room1Door" parent="." unique_id=446956118 instance=ExtResource("2_door")]
+position = Vector2(-98, -276)
+scale = Vector2(1.8970307, 1)
+destination_scene = ExtResource("10_top_room")
+destination_spawn_position = Vector2(0, 40)
 
-[node name="ScissorsPickup" parent="." unique_id=1173025386 instance=ExtResource("4_item_pickup")]
+[node name="BottomRoomDoor" parent="." unique_id=661600813 instance=ExtResource("2_door")]
+position = Vector2(-116, 331)
+scale = Vector2(2.7119591, 1)
+destination_scene = ExtResource("13_bottom_room")
+destination_spawn_position = Vector2(-13, 80)
+
+[node name="ExitDoor" parent="." unique_id=1661485058 instance=ExtResource("2_door")]
+position = Vector2(-618, 21)
+destination_scene = ExtResource("11_game_over")
+ends_mission = true
+
+[node name="ScissorsPickup" parent="." unique_id=1000404050 instance=ExtResource("4_item_pickup")]
 position = Vector2(80, 40)
 item = ExtResource("5_sample_item")
 
-[node name="Nikita" parent="." unique_id=1367097847 instance=ExtResource("6_patient")]
+[node name="Nikita" parent="." unique_id=798860342 instance=ExtResource("6_patient")]
 position = Vector2(180, 0)
 
-[node name="FieldDressingPickup" parent="." unique_id=2075702177 instance=ExtResource("4_item_pickup")]
+[node name="FieldDressingPickup" parent="." unique_id=1143139351 instance=ExtResource("4_item_pickup")]
 position = Vector2(-220, 150)
 item = ExtResource("7_field_dressing")
 
-[node name="ScarfPickup" parent="." unique_id=1077004474 instance=ExtResource("4_item_pickup")]
+[node name="ScarfPickup" parent="." unique_id=216732304 instance=ExtResource("4_item_pickup")]
 position = Vector2(-220, 70)
 item = ExtResource("8_scarf")
 

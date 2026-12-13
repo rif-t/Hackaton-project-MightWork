@@ -1,0 +1,76 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="2_door"]
+[ext_resource type="Texture2D" path="res://assets/locations/location1/кімната4.jpg" id="3_location"]
+[sub_resource type="RectangleShape2D" id="TopSideWall"]
+size = Vector2(270, 24)
+
+[sub_resource type="RectangleShape2D" id="HorizontalWall"]
+size = Vector2(660, 24)
+
+[sub_resource type="RectangleShape2D" id="SideWall"]
+size = Vector2(24, 371)
+
+[sub_resource type="RectangleShape2D" id="Desk"]
+size = Vector2(110, 58)
+
+[sub_resource type="RectangleShape2D" id="Rubble"]
+size = Vector2(145, 78)
+
+[node name="Room4" type="Node2D"]
+metadata/camera_bounds = Rect2i(-330, -186, 660, 372)
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("3_location")
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="NorthWallLeft" type="StaticBody2D" parent="Walls"]
+position = Vector2(-195, -185.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/NorthWallLeft"]
+shape = SubResource("TopSideWall")
+
+[node name="NorthWallRight" type="StaticBody2D" parent="Walls"]
+position = Vector2(195, -185.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/NorthWallRight"]
+shape = SubResource("TopSideWall")
+
+[node name="SouthWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(0, 185.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/SouthWall"]
+shape = SubResource("HorizontalWall")
+
+[node name="WestWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(-330, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WestWall"]
+shape = SubResource("SideWall")
+
+[node name="EastWall" type="StaticBody2D" parent="Walls"]
+position = Vector2(330, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/EastWall"]
+shape = SubResource("SideWall")
+
+[node name="DeskObstacle" type="StaticBody2D" parent="Walls"]
+position = Vector2(-95, -55)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/DeskObstacle"]
+shape = SubResource("Desk")
+
+[node name="RubblePile" type="StaticBody2D" parent="Walls"]
+position = Vector2(90, 85)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RubblePile"]
+shape = SubResource("Rubble")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+
+[node name="Room1Door" parent="." instance=ExtResource("2_door")]
+position = Vector2(0, -247.5)
+destination_scene_path = "res://scenes/first_level/level_1_0.tscn"
+destination_spawn_position = Vector2(-102, 190)
