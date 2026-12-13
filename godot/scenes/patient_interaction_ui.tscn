@@ -284,6 +284,24 @@ mouse_filter = 1
 texture_filter = 1
 script = ExtResource("3_bandage")
 
+[node name="BandageTrail" type="Line2D" parent="Backdrop/MinigameOverlay/BandageMinigame"]
+z_index = 1
+texture_filter = 1
+width = 7.0
+begin_cap_mode = 2
+end_cap_mode = 2
+joint_mode = 2
+antialiased = true
+
+[node name="BandageMarker" type="TextureRect" parent="Backdrop/MinigameOverlay/BandageMinigame"]
+offset_right = 48.0
+offset_bottom = 48.0
+mouse_filter = 2
+z_index = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
 [node name="RescueTimer" type="PanelContainer" parent="."]
 visible = false
 layout_mode = 1
