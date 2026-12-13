@@ -2,12 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtfbq34a6wyfx"
-valid=false
+uid="uid://iq80o6vpc6ox"
+path="res://.godot/imported/Maneken_with_scharf.png-d2e69d0a4830fda0d467e7dec74cd5b9.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
-source_file="res://assets/stuff/Maneken_with_scharf.jpg"
+source_file="res://assets/stuff/Maneken_with_scharf.png"
+dest_files=["res://.godot/imported/Maneken_with_scharf.png-d2e69d0a4830fda0d467e7dec74cd5b9.ctex"]
 
 [params]
 

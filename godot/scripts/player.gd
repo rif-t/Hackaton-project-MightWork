@@ -128,7 +128,7 @@ func _interact_nearby() -> void:
 	if inventory.add_item(item, pickup.get_pickup_id()):
 		inventory_ui.show_message("Підібрано: " + item.display_name)
 		_nearby_pickups.erase(pickup)
-		pickup.queue_free()
+		pickup.collect()
 	_update_nearby_interactions()
 
 

@@ -3,6 +3,17 @@
 [ext_resource type="PackedScene" uid="uid://d3imk8pgdw8ng" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" uid="uid://ojuifico64ly" path="res://scenes/door.tscn" id="2_door"]
 [ext_resource type="Texture2D" uid="uid://ukwobga50y5" path="res://assets/locations/location1/кімната1.jpg" id="3_location"]
+[ext_resource type="PackedScene" uid="uid://d1670whp6yfby" path="res://scenes/item_pickup.tscn" id="4_item_pickup"]
+[ext_resource type="Resource" path="res://items/boot.tres" id="5_boot"]
+[ext_resource type="Resource" path="res://items/bandage.tres" id="6_bandage"]
+[ext_resource type="Resource" path="res://items/scarf.tres" id="7_scarf"]
+[ext_resource type="PackedScene" path="res://scenes/market_props/шкаф.tscn" id="prop_10"]
+[ext_resource type="PackedScene" path="res://scenes/market_props/картина.tscn" id="prop_11"]
+[ext_resource type="PackedScene" path="res://scenes/market_props/прямокутнийстіл.tscn" id="prop_12"]
+[ext_resource type="PackedScene" path="res://scenes/market_props/Знімок екрана 2026-12-13 о 12.04.27.tscn" id="prop_13"]
+[ext_resource type="PackedScene" path="res://scenes/market_props/стілкруглий.tscn" id="prop_14"]
+[ext_resource type="PackedScene" path="res://scenes/market_props/вазон1.tscn" id="prop_15"]
+[ext_resource type="PackedScene" path="res://scenes/market_props/свічка.tscn" id="prop_17"]
 
 [sub_resource type="RectangleShape2D" id="TopWall"]
 size = Vector2(660, 24)
@@ -117,6 +128,30 @@ position = Vector2(60, -5)
 position = Vector2(16.811592, -42.101448)
 shape = SubResource("Rubble")
 
+[node name="MarketProps" type="Node2D" parent="." unique_id=706551568]
+y_sort_enabled = true
+
+[node name="MarketCabinet" parent="MarketProps" unique_id=1367801452 instance=ExtResource("prop_10")]
+position = Vector2(-240, 10)
+
+[node name="WallPicture" parent="MarketProps" unique_id=1244149902 instance=ExtResource("prop_11")]
+position = Vector2(-310, -25)
+
+[node name="DiningTable" parent="MarketProps" unique_id=1399757098 instance=ExtResource("prop_12")]
+position = Vector2(-275, 80)
+
+[node name="ChairOne" parent="MarketProps" unique_id=1563200060 instance=ExtResource("prop_13")]
+position = Vector2(-110, -40)
+
+[node name="RoundTable" parent="MarketProps" unique_id=57125269 instance=ExtResource("prop_14")]
+position = Vector2(275, 55)
+
+[node name="MarketPlant" parent="MarketProps" unique_id=886454960 instance=ExtResource("prop_15")]
+position = Vector2(320, -55)
+
+[node name="FloorCandle" parent="MarketProps" unique_id=1390499262 instance=ExtResource("prop_17")]
+position = Vector2(-25, -4)
+
 [node name="Player" parent="." unique_id=41272799 instance=ExtResource("1_player")]
 position = Vector2(-23, 46)
 
@@ -124,3 +159,11 @@ position = Vector2(-23, 46)
 position = Vector2(-14.95, 208.15)
 destination_scene_path = "res://scenes/first_level/level_1_0.tscn"
 destination_spawn_position = Vector2(-116, 230)
+
+[node name="BootPickup" parent="." unique_id=942356016 instance=ExtResource("4_item_pickup")]
+position = Vector2(-160, 20)
+item = ExtResource("5_boot")
+
+[node name="BandagePickup" parent="." unique_id=1117608796 instance=ExtResource("4_item_pickup")]
+position = Vector2(120, 80)
+item = ExtResource("6_bandage")

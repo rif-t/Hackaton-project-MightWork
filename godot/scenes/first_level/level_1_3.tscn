@@ -4,6 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://ojuifico64ly" path="res://scenes/door.tscn" id="2_door"]
 [ext_resource type="Texture2D" uid="uid://ua5v1c3nk5mx" path="res://assets/locations/location1/Кімната2.jpg" id="3_location"]
 
+
+[ext_resource type="PackedScene" uid="uid://d1670whp6yfby" path="res://scenes/item_pickup.tscn" id="4_item_pickup"]
+[ext_resource type="Resource" path="res://items/scarf.tres" id="5_scarf"]
+[ext_resource type="Texture2D" path="res://assets/stuff/Maneken_with_scharf.png" id="6_mannequin_scarf"]
+[ext_resource type="Texture2D" uid="uid://c5ib8hcu6artw" path="res://assets/stuff/maneken.png" id="7_mannequin"]
+
 [sub_resource type="RectangleShape2D" id="TopWallPart"]
 size = Vector2(234, 24)
 
@@ -115,8 +121,17 @@ shape = SubResource("WestRubble")
 [node name="SmallDebris" type="StaticBody2D" parent="Walls" unique_id=1455026783]
 position = Vector2(65, -5)
 
+[node name="MannequinPickup" parent="." instance=ExtResource("4_item_pickup")]
+position = Vector2(-45, 20)
+item = ExtResource("5_scarf")
+pickup_texture = ExtResource("6_mannequin_scarf")
+collected_texture = ExtResource("7_mannequin")
+
+[node name="Sprite2D" parent="MannequinPickup" index="0"]
+scale = Vector2(1.3, 1.3)
+
 [node name="Player" parent="." unique_id=1019625753 instance=ExtResource("1_player")]
-position = Vector2(-133, -5)
+position = Vector2(144, -11)
 
 [node name="MallDoor" parent="." unique_id=1119996409 instance=ExtResource("2_door")]
 position = Vector2(231.6, -67.20001)
