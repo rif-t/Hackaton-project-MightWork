@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bqyr7r41321hf" path="res://scripts/opening.gd" id="1_pk062"]
 [ext_resource type="Texture2D" uid="uid://b72px44o3sqhl" path="res://assets/For Main Menu/BG_for_menu.png" id="2_gafq3"]
+[ext_resource type="Script" uid="uid://yqjoaleddteo" path="res://scripts/opening_ui.gd" id="3_y6ged"]
+[ext_resource type="Theme" uid="uid://0jo610c1j34g" path="res://Other/themes/new_theme.tres" id="4_fvetl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tkuuf"]
 bg_color = Color(0.2936601, 0.2936601, 0.29365996, 1)
@@ -89,4 +91,58 @@ offset_right = 3847.0
 offset_bottom = 3847.0
 color = Color(0, 0, 0, 1)
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=451385573]
+script = ExtResource("3_y6ged")
+
+[node name="info_btn" type="Button" parent="CanvasLayer" unique_id=1333313024]
+offset_left = 871.12695
+offset_top = 12.0
+offset_right = 942.31744
+offset_bottom = 81.0
+theme_override_font_sizes/font_size = 42
+text = "i"
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=2122389637]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -249.0
+offset_top = -211.0
+offset_right = 249.0
+offset_bottom = 211.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_fvetl")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/PanelContainer" unique_id=1266141036]
+layout_mode = 2
+draw_focus_border = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/ScrollContainer" unique_id=813945009]
+propagate_maximum_size = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/PanelContainer/ScrollContainer/VBoxContainer" unique_id=482439162]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+text = "MadeBy: MightWork(tm)"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/ScrollContainer/VBoxContainer" unique_id=1209651079]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="CanvasLayer/PanelContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=335983871]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+text = "About Bloodlost: "
+
+[node name="LinkButton" type="LinkButton" parent="CanvasLayer/PanelContainer/ScrollContainer/VBoxContainer/HBoxContainer" unique_id=393653731]
+layout_mode = 2
+text = "See here"
+uri = "https://youtu.be/TZ1ZbfJar98?si=3MCF-_En3r60QJRU"
+
 [connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="CanvasLayer/info_btn" to="CanvasLayer" method="_on_info_btn_pressed"]
