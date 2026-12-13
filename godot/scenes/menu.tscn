@@ -12,7 +12,7 @@ script = ExtResource("1_vjb58")
 texture = ExtResource("1_yqeox")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=990343062]
-zoom = Vector2(0.8, 0.8)
+zoom = Vector2(0.7, 0.7)
 limit_left = -1080
 limit_top = -1080
 limit_right = 1080
@@ -25,3 +25,10 @@ script = ExtResource("3_con2f")
 
 [node name="Waypoint" parent="Waypoints" unique_id=803711859 instance=ExtResource("4_mhnvy")]
 position = Vector2(-378, -289)
+
+[node name="At The Beginning" type="ColorRect" parent="." unique_id=527912991]
+offset_left = -3127.8755
+offset_top = -1760.0
+offset_right = 3127.8755
+offset_bottom = 1760.0
+color = Color(0, 0, 0, 1)

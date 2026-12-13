@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://pafw1qfxys5g" path="res://assets/rostic/rostik.png" id="2"]
 [ext_resource type="PackedScene" uid="uid://cg3ytxhnka3j7" path="res://scenes/inventory_ui.tscn" id="4_inventory_ui"]
 [ext_resource type="PackedScene" path="res://scenes/patient_interaction_ui.tscn" id="5_patient_ui"]
-[ext_resource type="Script" path="res://scripts/mobile_joystick.gd" id="6_mobile_joystick"]
+[ext_resource type="Theme" uid="uid://cmeq2ip6wgrwm" path="res://Other/themes/joystick.tres" id="5_qlg0r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
 size = Vector2(38, 12)
@@ -164,21 +164,17 @@ shape = SubResource("CircleShape2D_interaction_range")
 
 [node name="InventoryUI" parent="CanvasLayer" unique_id=240723088 instance=ExtResource("4_inventory_ui")]
 
-[node name="PatientInteractionUI" parent="CanvasLayer" instance=ExtResource("5_patient_ui")]
+[node name="PatientInteractionUI" parent="CanvasLayer" unique_id=165469454 instance=ExtResource("5_patient_ui")]
 
-[node name="MobileJoystick" type="Control" parent="CanvasLayer" unique_id=1627852930]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 20.0
-offset_top = -228.0
-offset_right = 228.0
-offset_bottom = -20.0
-grow_horizontal = 1
-grow_vertical = 0
-mouse_filter = 1
-script = ExtResource("6_mobile_joystick")
+[node name="MoveController" type="VirtualJoystick" parent="CanvasLayer" unique_id=1898808871]
+offset_left = 50.0
+offset_top = 363.0
+offset_right = 178.0
+offset_bottom = 491.0
+theme = ExtResource("5_qlg0r")
+joystick_mode = 1
+joystick_size = 200.0
+tip_size = 100.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1124740019]
 libraries/ = SubResource("AnimationLibrary_dqkch")

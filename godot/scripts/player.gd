@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @export var move_speed := 180.0
 
-@onready var move_controller: MobileJoystick = $CanvasLayer/MobileJoystick
+@onready var move_controller: VirtualJoystick = $CanvasLayer/MoveController
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var inventory: Inventory = get_node("/root/SessionInventory")
@@ -38,8 +38,7 @@ func _physics_process(_delta: float) -> void:
 
 func handle_move() -> void:
 	if can_move and not inventory_ui.panel.visible and not patient_ui.modal_open:
-		var keyboard_direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-		_input_dir = move_controller.output_vector if not move_controller.output_vector.is_zero_approx() else keyboard_direction
+		_input_dir = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	else:
 		_input_dir = Vector2.ZERO
 	
