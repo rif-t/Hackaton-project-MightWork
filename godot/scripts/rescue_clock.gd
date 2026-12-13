@@ -3,6 +3,7 @@ extends Node
 signal changed
 signal game_won
 signal game_lost
+signal start_that
 
 const INITIAL_RESCUE_TIME := 30.0
 const AMBULANCE_ARRIVAL_TIME := 45.0
@@ -46,6 +47,7 @@ func start_new_run() -> void:
 	treated_injury_count = 0
 	saved_time_remaining = 0.0
 	_treated_injury_ids.clear()
+	started_that = false
 	_started = true
 	_ambulance_arrived = false
 	changed.emit()

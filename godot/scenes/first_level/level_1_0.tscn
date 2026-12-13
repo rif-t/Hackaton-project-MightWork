@@ -12,6 +12,9 @@
 [ext_resource type="PackedScene" path="res://scenes/game_over.tscn" id="11_game_over"]
 [ext_resource type="Texture2D" uid="uid://fm4j1jbdqg0c" path="res://assets/locations/location1/ТРЦшарверхній.png" id="12_foreground"]
 [ext_resource type="PackedScene" uid="uid://d3eagrlw5vgqe" path="res://scenes/first_level/level_1_2.tscn" id="13_bottom_room"]
+[ext_resource type="AudioStream" uid="uid://b6j4njxp4e1rv" path="res://assets/OST/Handle the point.mp3" id="10_6vtcx"]
+[ext_resource type="Script" uid="uid://dk3soj6uy165a" path="res://scripts/ost_player.gd" id="10_esliw"]
+[ext_resource type="Script" uid="uid://dxe214nok0m0d" path="res://scripts/level_1_0.gd" id="14_level_controller"]
 
 [sub_resource type="RectangleShape2D" id="ArenaHorizontalWall"]
 size = Vector2(1344, 24)
@@ -50,6 +53,7 @@ size = Vector2(220, 190)
 size = Vector2(121, 150)
 
 [node name="Level10" type="Node2D" unique_id=1414782976]
+script = ExtResource("14_level_controller")
 metadata/camera_bounds = Rect2i(-672, -378, 1344, 756)
 
 [node name="Floor" type="Polygon2D" parent="." unique_id=1025335221]
