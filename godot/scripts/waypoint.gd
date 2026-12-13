@@ -12,6 +12,8 @@ extends Node2D
 @export var mission : String = ""
 @export var description : String = ""
 
+var opened = false
+
 func _ready() -> void:
 	desc.scale = Vector2.ZERO
 	desc.position = Vector2(-150, -140)
@@ -23,16 +25,29 @@ func _ready() -> void:
 	starter.disabled = true
 
 func _on_button_pressed() -> void:
-	button.disabled = true
-	var tween1 = get_tree().create_tween()
-	tween1.parallel().tween_property(desc, "scale", Vector2(1, 1), 0.28).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-	tween1.parallel().tween_property(desc, "position", Vector2(-150, -240), 0.28).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-	desc.visible = true
-	await tween1.finished
-	starter.disabled = false
-	var tween2 = get_tree().create_tween()
-	tween2.parallel().tween_property(mission_label, "visible_characters", len(mission_label.text), 1).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-	tween2.parallel().tween_property(label, "visible_characters", len(label.text), 2).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	if !opened:
+		button.disabled = true
+		var tween = get_tree().create_tween()
+		tween.parallel().tween_property(desc, "scale", Vector2(1, 1), 0.28).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+		tween.parallel().tween_property(desc, "position", Vector2(-150, -270), 0.28).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+		desc.visible = true
+		await tween.finished
+		starter.disabled = false
+		var tween1 = get_tree().create_tween()
+		tween1.parallel().tween_property(mission_label, "visible_characters", len(mission_label.text), 1).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+		tween1.parallel().tween_property(label, "visible_characters", len(label.text), 2).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+		await tween1.finished
+		button.disabled = false
+	else:
+		button.disabled = true
+		var tween = get_tree().create_tween()
+		tween.parallel().tween_property(desc, "scale", Vector2.ZERO, 0.28).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+		tween.parallel().tween_property(desc, "position", Vector2(-150, -140), 0.28).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+		await tween.finished
+		mission_label.visible_characters = 0
+		label.visible_characters = 0
+		button.disabled = false
+	opened = !opened
 
 func _on_starter_pressed() -> void:
 	RescueClock.start_new_run()
